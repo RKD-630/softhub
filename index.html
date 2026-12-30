@@ -1,212 +1,506 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SoftwareHub - Your Digital Toolkit</title>
-    <link rel="stylesheet" href="style.css" />
-</head>
-<body class="">
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sanva — Logo, Icon &amp; Photo Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='42%25' y1='4%25' x2='58%25' y2='96%25'%3E%3Cstop offset='0%25' stop-color='%237D2AE8'/%3E%3Cstop offset='48%25' stop-color='%233A5BFF'/%3E%3Cstop offset='100%25' stop-color='%2325C2FA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M62 6C92 6 112 28 114 60C116 94 94 114 60 114C26 114 6 92 6 60C6 28 32 6 62 6Z' fill='url(%23g)'/%3E%3Ctext x='60' y='71' text-anchor='middle' fill='%23FFFFFF' font-family='Pacifico,cursive' font-size='32'%3ESanva%3C/text%3E%3C/svg%3E" />
 
-    <!-- Edit Mode Controls -->
-    <div class="edit-mode-toggle" id="editModeToggle" style="display: none;">
-        <button class="edit-btn primary active" id="editToggle" onclick="toggleEditMode()">❌ Edit Mode Off</button>
-        <button class="edit-btn save" id="saveBtn" style="display: flex;" onclick="saveAsHTML()">
-            💾 Save as HTML
+  <!-- Optional Google Fonts with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700;800&amp;family=Khand:wght@600;700&amp;family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@600;700;800&amp;family=Oswald:wght@600;700&amp;family=Pacifico&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@500;600;700;800&amp;family=Roboto+Mono:wght@500;700&amp;family=Teko:wght@600;700&amp;display=swap" rel="stylesheet" />
+
+  
+<link rel="stylesheet" href="style.css" /></head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: DASHBOARD SHELL                                   -->
+  <!-- ========================================================= -->
+  <div id="dashboardShell" class="dashboard-shell">
+
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <button type="button" onclick="switchMainTab('home')" class="brand-btn">
+          <svg width="42" height="42" viewBox="0 0 120 120" aria-label="Sanva Logo">
+            <defs>
+              <linearGradient id="sgSide" x1="42%" y1="4%" x2="58%" y2="96%">
+                <stop offset="0%" stop-color="#7D2AE8"/>
+                <stop offset="48%" stop-color="#3A5BFF"/>
+                <stop offset="100%" stop-color="#25C2FA"/>
+              </linearGradient>
+            </defs>
+            <path d="M62 6C92 6 112 28 114 60C116 94 94 114 60 114C26 114 6 92 6 60C6 28 32 6 62 6Z" fill="url(#sgSide)"/>
+            <text x="60" y="71" text-anchor="middle" fill="#FFFFFF" style="font-family:'Pacifico',cursive;font-size:32px;">Sanva</text>
+          </svg>
+          <div>
+            <div class="brand-title brand-grad-text">Sanva</div>
+            <div class="brand-sub">Logo &amp; Photo Studio</div>
+          </div>
         </button>
-        <button class="edit-btn cancel" id="cancelBtn" style="display: flex;" onclick="cancelEdit()">
-            ✕ Cancel
+
+        <button type="button" onclick="startBlankProject(1024, 1024, 'Sanva Logo')" class="btn-primary" style="width:100%;margin-top:16px;">
+          + Create a design
         </button>
-    </div>
 
-    <!-- Edit Indicator -->
-    <div class="edit-indicator" id="editIndicator" style="display: none;">
-        ✏️ Edit Mode Active - Click any text, image, or link to edit
-    </div>
+        <nav class="sidebar-nav">
+          <button type="button" onclick="switchMainTab('home')" data-nav="home" class="nav-pill"><span>🏠</span><span>Home</span></button>
+          <button type="button" onclick="switchMainTab('designs')" data-nav="designs" class="nav-pill"><span>📁</span><span>Your Designs</span></button>
+          <button type="button" onclick="switchMainTab('templates')" data-nav="templates" class="nav-pill"><span>🎨</span><span>Templates</span></button>
+          <button type="button" onclick="switchMainTab('ai')" data-nav="ai" class="nav-pill"><span>✨</span><span>Sanva AI</span></button>
+          <button type="button" onclick="switchMainTab('more')" data-nav="more" class="nav-pill"><span>⚙️</span><span>More</span></button>
+        </nav>
+      </div>
 
-    <!-- Image Edit Modal -->
-    
+      <button type="button" onclick="openUploadPhotoQuick()" class="btn-secondary" style="width:100%;">📤 Upload Photo</button>
+    </aside>
 
-    <!-- Link Edit Modal -->
-    
-
-    <!-- News Ticker -->
-    <div class="ticker-wrap">
-        <div class="ticker" id="ticker">
-            <div class="ticker-item"><span class="badge">🔥 NEW</span> CodeForge IDE v4.2 released with AI-powered code completion</div>
-            <div class="ticker-item"><span class="badge">⚡ UPDATE</span> PixelCraft Studio adds new 3D rendering engine — 40% faster exports</div>
-            <div class="ticker-item"><span class="badge">🎉 FEATURED</span> TaskFlow Pro wins "Best Productivity App 2026" award</div>
-            <div class="ticker-item"><span class="badge">🔒 SECURITY</span> ShieldGuard 8.0 with real-time zero-day threat protection</div>
-            <div class="ticker-item"><span class="badge"> NEW</span> VideoMaster Pro now supports 8K video editing natively</div>
-            <div class="ticker-item"><span class="badge">☁️ UPDATE</span> CloudSync Manager introduces E2E encrypted sync protocol</div>
-            <div class="ticker-item"><span class="badge">🆓 FREE</span> DataVault Encrypt — 12-month premium free for new users</div>
-            <div class="ticker-item"><span class="badge">🎵 NEW</span> SoundWave Studio adds spatial audio mixing tools</div>
-            <div class="ticker-item"><span class="badge">📊 UPDATE</span> NetworkPro Monitor now with IoT device scanning</div>
-            <div class="ticker-item"><span class="badge">📄 NEW</span> PDFMaster Suite v3.0 with AI document summarization</div>
-            <div class="ticker-item"><span class="badge"> UPDATE</span> ScreenCapture Pro adds automatic scroll capture</div>
-            <div class="ticker-item"><span class="badge">🗄️ NEW</span> DatabaseForge 6.0 with multi-cloud query support</div>
-            <!-- Duplicate for seamless scroll -->
-            <div class="ticker-item"><span class="badge"> NEW</span> CodeForge IDE v4.2 released with AI-powered code completion</div>
-            <div class="ticker-item"><span class="badge">⚡ UPDATE</span> PixelCraft Studio adds new 3D rendering engine — 40% faster exports</div>
-            <div class="ticker-item"><span class="badge">🎉 FEATURED</span> TaskFlow Pro wins "Best Productivity App 2026" award</div>
-            <div class="ticker-item"><span class="badge">🔒 SECURITY</span> ShieldGuard 8.0 with real-time zero-day threat protection</div>
-            <div class="ticker-item"><span class="badge">🎬 NEW</span> VideoMaster Pro now supports 8K video editing natively</div>
-            <div class="ticker-item"><span class="badge">☁️ UPDATE</span> CloudSync Manager introduces E2E encrypted sync protocol</div>
-            <div class="ticker-item"><span class="badge">🆓 FREE</span> DataVault Encrypt — 12-month premium free for new users</div>
-            <div class="ticker-item"><span class="badge">🎵 NEW</span> SoundWave Studio adds spatial audio mixing tools</div>
-            <div class="ticker-item"><span class="badge"> UPDATE</span> NetworkPro Monitor now with IoT device scanning</div>
-            <div class="ticker-item"><span class="badge">📄 NEW</span> PDFMaster Suite v3.0 with AI document summarization</div>
-            <div class="ticker-item"><span class="badge">📸 UPDATE</span> ScreenCapture Pro adds automatic scroll capture</div>
-            <div class="ticker-item"><span class="badge">🗄️ NEW</span> DatabaseForge 6.0 with multi-cloud query support</div>
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" onclick="switchMainTab('home')" class="brand-btn">
+            <svg width="34" height="34" viewBox="0 0 120 120" aria-label="Sanva Logo">
+              <defs>
+                <linearGradient id="sgTop" x1="42%" y1="4%" x2="58%" y2="96%">
+                  <stop offset="0%" stop-color="#7D2AE8"/>
+                  <stop offset="48%" stop-color="#3A5BFF"/>
+                  <stop offset="100%" stop-color="#25C2FA"/>
+                </linearGradient>
+              </defs>
+              <path d="M62 6C92 6 112 28 114 60C116 94 94 114 60 114C26 114 6 92 6 60C6 28 32 6 62 6Z" fill="url(#sgTop)"/>
+              <text x="60" y="71" text-anchor="middle" fill="#FFFFFF" style="font-family:'Pacifico',cursive;font-size:32px;">Sanva</text>
+            </svg>
+            <span class="brand-title brand-grad-text" style="font-size:18px;">Sanva</span>
+          </button>
+          <span class="desktop-only" style="color:var(--border);">|</span>
+          <span id="desktopHeaderLabel" class="desktop-only" style="font-size:13px;font-weight:700;color:var(--text-muted);">Sanva Creative Studio</span>
         </div>
+
+        <div class="top-bar-right">
+          <button type="button" onclick="toggleTheme()" title="Toggle Light/Dark Theme" class="icon-btn" id="dashThemeBtn">🌙</button>
+          <button type="button" onclick="startBlankProject(1024, 1024, 'Sanva Logo')" class="btn-primary" style="padding:7px 14px;border-radius:9999px;">+ Create</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: HOME -->
+      <div id="tab-home" class="main-tab">
+        <section class="hero">
+          <div class="hero-inner">
+            <div class="hero-logo">
+              <svg width="84" height="84" viewBox="0 0 120 120" aria-label="Sanva Brand Emblem" style="filter:drop-shadow(0 10px 20px rgba(58,91,255,0.28));">
+                <defs>
+                  <linearGradient id="sgHero" x1="42%" y1="4%" x2="58%" y2="96%">
+                    <stop offset="0%" stop-color="#7D2AE8"/>
+                    <stop offset="48%" stop-color="#3A5BFF"/>
+                    <stop offset="100%" stop-color="#25C2FA"/>
+                  </linearGradient>
+                  <linearGradient id="sgGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+                    <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M62 6C92 6 112 28 114 60C116 94 94 114 60 114C26 114 6 92 6 60C6 28 32 6 62 6Z" fill="url(#sgHero)"/>
+                <path d="M62 10C88 10 106 28 109 53C90 42 36 42 12 53C15 28 35 10 62 10Z" fill="url(#sgGloss)"/>
+                <text x="60" y="71" text-anchor="middle" fill="#FFFFFF" style="font-family:'Pacifico',cursive;font-size:32px;">Sanva</text>
+              </svg>
+            </div>
+            <h1>What will you <span class="script-word brand-grad-text">Sanva</span> today?</h1>
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input id="homeSearchInput" type="text" class="search-input" placeholder="Search templates, recent designs, quick tools..." oninput="filterHomeContent(this.value)" />
+            </div>
+          </div>
+        </section>
+
+        <main class="page-container">
+          <!-- Quick Action Launchers -->
+          <section>
+            <div class="sec-head">
+              <h2 class="sec-title">Start designing</h2>
+              <button type="button" onclick="openCustomSizeModal()" class="link-btn">Custom size</button>
+            </div>
+            <div class="launchers-row no-scrollbar">
+              <button type="button" onclick="startBlankProject(1024, 1024, 'Sanva Logo')" class="launcher-btn">
+                <div class="launcher-icon" style="border-radius:50%;background:linear-gradient(135deg,#06B6D4,#4F46E5);">CO</div>
+                <span class="launcher-label">Logo</span>
+                <span class="launcher-dim">1024×1024</span>
+              </button>
+              <button type="button" onclick="startBlankProject(512, 512, 'Sanva App Icon', { squircle: true })" class="launcher-btn">
+                <div class="launcher-icon" style="background:linear-gradient(135deg,#7D2AE8,#EC4899);">📱</div>
+                <span class="launcher-label">App Icon</span>
+                <span class="launcher-dim">512×512</span>
+              </button>
+              <button type="button" onclick="startBlankProject(256, 256, 'Sanva Favicon')" class="launcher-btn">
+                <div class="launcher-icon" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">🌐</div>
+                <span class="launcher-label">Favicon</span>
+                <span class="launcher-dim">256×256</span>
+              </button>
+              <button type="button" onclick="openUploadPhotoQuick()" class="launcher-btn">
+                <div class="launcher-icon" style="background:var(--accent-soft);color:var(--accent);">🖼️</div>
+                <span class="launcher-label">Upload Photo</span>
+                <span class="launcher-dim">Edit &amp; Mask</span>
+              </button>
+              <button type="button" onclick="startBadgeProject()" class="launcher-btn">
+                <div class="launcher-icon" style="background:linear-gradient(135deg,#10B981,#06B6D4);">🏅</div>
+                <span class="launcher-label">Badge</span>
+                <span class="launcher-dim">800×800</span>
+              </button>
+              <button type="button" onclick="openCustomSizeModal()" class="launcher-btn">
+                <div class="launcher-icon" style="background:var(--surface-2);color:var(--accent-2);">📐</div>
+                <span class="launcher-label">Custom Size</span>
+                <span class="launcher-dim">W × H px</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Recently Opened -->
+          <section id="recentSec" class="hidden">
+            <div class="sec-head">
+              <h2 class="sec-title">Recently opened</h2>
+              <button type="button" onclick="switchMainTab('designs')" class="link-btn">See all</button>
+            </div>
+            <div id="homeRecentGrid" class="cards-row no-scrollbar"></div>
+          </section>
+
+          <!-- Starter Templates -->
+          <section>
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-title">Starter Templates</h2>
+                <p class="sec-sub">Click any template to customize in Sanva Studio</p>
+              </div>
+              <button type="button" onclick="switchMainTab('templates')" class="link-btn">Browse all</button>
+            </div>
+            <div id="homeTemplatesGrid" class="cards-grid"></div>
+          </section>
+
+          <!-- Quick Tools -->
+          <section>
+            <div class="sec-head"><h2 class="sec-title">Quick tools</h2></div>
+            <div id="quickToolsGrid" class="tools-grid"></div>
+          </section>
+        </main>
+      </div>
+
+      <!-- TAB 2: YOUR DESIGNS -->
+      <div id="tab-designs" class="main-tab hidden">
+        <div class="page-container">
+          <div class="sec-head" style="flex-wrap:wrap;">
+            <div>
+              <h1 class="sec-title" style="font-size:24px;">Your Designs</h1>
+              <p class="sec-sub">Open, duplicate, or delete your saved Sanva projects</p>
+            </div>
+            <input id="designsSearchInput" type="text" class="text-input" style="max-width:260px;border-radius:9999px;" placeholder="Search saved designs..." oninput="renderDesignsPage(this.value)" />
+          </div>
+          <div id="allDesignsGrid" class="cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TEMPLATES -->
+      <div id="tab-templates" class="main-tab hidden">
+        <div class="page-container">
+          <div>
+            <h1 class="sec-title" style="font-size:24px;">Templates Gallery</h1>
+            <p class="sec-sub">Filter by category and open directly in Sanva Studio</p>
+          </div>
+          <div class="pill-row no-scrollbar">
+            <button type="button" onclick="renderTemplatesPage('all')" data-cat="all" class="cat-pill active">All</button>
+            <button type="button" onclick="renderTemplatesPage('logo')" data-cat="logo" class="cat-pill">Logo</button>
+            <button type="button" onclick="renderTemplatesPage('icon')" data-cat="icon" class="cat-pill">App Icon</button>
+            <button type="button" onclick="renderTemplatesPage('badge')" data-cat="badge" class="cat-pill">Badge</button>
+            <button type="button" onclick="renderTemplatesPage('photo')" data-cat="photo" class="cat-pill">Photo</button>
+          </div>
+          <div id="allTemplatesGrid" class="cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SANVA AI -->
+      <div id="tab-ai" class="main-tab hidden">
+        <div class="page-container" style="max-width:860px;">
+          <div class="panel-box" style="background:var(--hero-bg);">
+            <span style="display:inline-block;width:fit-content;padding:4px 12px;border-radius:9999px;background:var(--surface);color:var(--accent);font-size:12px;font-weight:800;">✨ Sanva AI</span>
+            <h1 class="sec-title" style="font-size:26px;">Procedural Logo &amp; Icon Generator</h1>
+            <p class="sec-sub" style="font-size:13px;">Generate 4 live multi-layer logo variations and click any preview to edit it in Sanva Studio.</p>
+          </div>
+
+          <div class="panel-box">
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label" for="aiBrandName">Brand Name</label>
+                <input id="aiBrandName" type="text" class="text-input" value="SANVA" maxlength="18" />
+              </div>
+              <div>
+                <label class="form-label" for="aiTagline">Tagline (Optional)</label>
+                <input id="aiTagline" type="text" class="text-input" value="CREATIVE STUDIO" maxlength="24" />
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">Industry / Icon Style</label>
+              <div class="opt-grid-4">
+                <button type="button" onclick="selectAiStyle('gradient')" data-ai-style="gradient" class="opt-btn active">Modern Gradient</button>
+                <button type="button" onclick="selectAiStyle('badge')" data-ai-style="badge" class="opt-btn">Badge Crest</button>
+                <button type="button" onclick="selectAiStyle('monogram')" data-ai-style="monogram" class="opt-btn">Minimal Monogram</button>
+                <button type="button" onclick="selectAiStyle('neon')" data-ai-style="neon" class="opt-btn">Neon Tech</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">Color Palette</label>
+              <div id="aiPaletteGroup" class="opt-grid-4"></div>
+            </div>
+
+            <button type="button" onclick="generateAiVariations()" class="btn-primary" style="width:100%;padding:13px;font-size:14px;">
+              ✨ Generate 4 Live Logo Designs
+            </button>
+          </div>
+
+          <div id="aiResultsSec" class="hidden">
+            <h2 class="sec-title" style="margin-bottom:12px;">Generated Variations (Click to Edit)</h2>
+            <div id="aiResultsGrid" class="cards-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: MORE -->
+      <div id="tab-more" class="main-tab hidden">
+        <div class="page-container" style="max-width:760px;">
+          <h1 class="sec-title" style="font-size:24px;">Settings &amp; Shortcuts</h1>
+          <div class="panel-box">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:700;">Theme Appearance</div>
+                <div style="font-size:12px;color:var(--text-muted);">Switch between Light and Dark mode</div>
+              </div>
+              <button type="button" onclick="toggleTheme()" class="btn-secondary">Toggle Theme</button>
+            </div>
+            <div class="row-between" style="padding-top:12px;border-top:1px solid var(--border);">
+              <div>
+                <div style="font-weight:700;">Default Canvas Grid</div>
+                <div style="font-size:12px;color:var(--text-muted);">Show alignment grid inside Studio</div>
+              </div>
+              <button type="button" id="moreGridBtn" onclick="toggleGrid()" class="btn-secondary">Off</button>
+            </div>
+            <div class="row-between" style="padding-top:12px;border-top:1px solid var(--border);">
+              <div>
+                <div style="font-weight:700;color:var(--danger);">Clear All Saved Designs</div>
+                <div style="font-size:12px;color:var(--text-muted);">Permanently delete saved projects from this browser</div>
+              </div>
+              <button type="button" onclick="openConfirmModal('Clear all saved designs?', 'This will permanently remove all saved Sanva designs from this browser.', clearAllRecentDesigns)" class="btn-danger">Clear All</button>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h3 class="sec-title" style="font-size:15px;">Keyboard Shortcuts (Studio)</h3>
+            <div class="form-grid-2" style="font-size:12px;">
+              <div class="row-between" style="padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Undo</span><b>Ctrl/⌘ + Z</b></div>
+              <div class="row-between" style="padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Redo</span><b>Ctrl/⌘ + Y</b></div>
+              <div class="row-between" style="padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Duplicate Layer</span><b>Ctrl/⌘ + D</b></div>
+              <div class="row-between" style="padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Delete Layer</span><b>Del / Backspace</b></div>
+              <div class="row-between" style="padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Nudge Layer</span><b>Arrow Keys</b></div>
+              <div class="row-between" style="padding:8px 10px;background:var(--surface-2);border-radius:8px;"><span>Fast Nudge</span><b>Shift + Arrows</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Header -->
-    <header>
-        <div class="header-inner">
-            <a href="#" class="logo">
-                <div class="logo-icon">🖥️</div>
-                <div class="logo-text editable-text">Software<span>Hub</span></div>
-            </a>
-            <div class="search-container">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Search software by name, category, or tags..." oninput="filterSoftware()" />
-            </div>
-            <div class="header-actions">
-                <button class="btn-header btn-outline" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme" style="padding: 10px 15px;">☀️</button>
-                <button class="btn-header btn-outline" onclick="showToast('info', 'Account', 'Sign in feature coming soon!')">Sign In</button>
-                <div class="font-size-dropdown" id="fontSizeDropdown">
-                    <button class="btn-header btn-primary font-size-btn" id="fontSizeBtn" onclick="toggleFontSizeMenu(event)" aria-haspopup="true" aria-expanded="false" title="Change Font Size">
-                        <span>🔤 Font Size</span>
-                        <span class="dropdown-arrow">▼</span>
-                    </button>
-                    <div class="font-size-menu" id="fontSizeMenu">
-                        <button class="font-option" data-size="max" onclick="setFontSize('max')">
-                            <span class="font-option-label">Max</span>
-                            <span class="font-option-val">130%</span>
-                        </button>
-                        <button class="font-option active" data-size="normal" onclick="setFontSize('normal')">
-                            <span class="font-option-label">Normal</span>
-                            <span class="font-option-val">100%</span>
-                        </button>
-                        <button class="font-option" data-size="min" onclick="setFontSize('min')">
-                            <span class="font-option-label">Min</span>
-                            <span class="font-option-val">85%</span>
-                        </button>
-                        <button class="font-option" data-size="minus-min" onclick="setFontSize('minus-min')">
-                            <span class="font-option-label">-Min</span>
-                            <span class="font-option-val">70%</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+      <button type="button" onclick="switchMainTab('home')" data-mnav="home" class="mnav-btn"><span style="font-size:17px;">🏠</span><span>Home</span></button>
+      <button type="button" onclick="switchMainTab('designs')" data-mnav="designs" class="mnav-btn"><span style="font-size:17px;">📁</span><span>Designs</span></button>
+      <button type="button" onclick="switchMainTab('templates')" data-mnav="templates" class="mnav-btn"><span style="font-size:17px;">🎨</span><span>Templates</span></button>
+      <button type="button" onclick="switchMainTab('ai')" data-mnav="ai" class="mnav-btn"><span style="font-size:17px;">✨</span><span>Sanva AI</span></button>
+      <button type="button" onclick="switchMainTab('more')" data-mnav="more" class="mnav-btn"><span style="font-size:17px;">⚙️</span><span>More</span></button>
+    </nav>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: INTERACTIVE CANVAS STUDIO                         -->
+  <!-- ========================================================= -->
+  <div id="editorView" class="editor-view hidden">
+    <!-- Top Studio Bar -->
+    <header class="studio-header">
+      <div class="studio-header-group">
+        <button type="button" onclick="exitToHome()" title="Back to Home" class="icon-btn">◀</button>
+        <svg width="30" height="30" viewBox="0 0 120 120" onclick="exitToHome()" style="cursor:pointer;flex-shrink:0;" aria-label="Sanva Logo">
+          <defs>
+            <linearGradient id="sgStudio" x1="42%" y1="4%" x2="58%" y2="96%">
+              <stop offset="0%" stop-color="#7D2AE8"/>
+              <stop offset="48%" stop-color="#3A5BFF"/>
+              <stop offset="100%" stop-color="#25C2FA"/>
+            </linearGradient>
+          </defs>
+          <path d="M62 6C92 6 112 28 114 60C116 94 94 114 60 114C26 114 6 92 6 60C6 28 32 6 62 6Z" fill="url(#sgStudio)"/>
+          <text x="60" y="71" text-anchor="middle" fill="#FFFFFF" style="font-family:'Pacifico',cursive;font-size:32px;">Sanva</text>
+        </svg>
+        <input id="projectTitleInput" type="text" class="title-input" value="sanva-design" onchange="state.title = this.value.trim() || 'sanva-design'; saveRecentDesign(false);" />
+      </div>
+
+      <div class="studio-header-group">
+        <button type="button" id="undoBtn" onclick="undo()" title="Undo" class="icon-btn">↶</button>
+        <button type="button" id="redoBtn" onclick="redo()" title="Redo" class="icon-btn">↷</button>
+        <button type="button" id="gridToggleBtn" onclick="toggleGrid()" title="Toggle Grid" class="icon-btn">⊞</button>
+        <div class="desktop-only" style="display:flex;align-items:center;background:var(--surface-2);border-radius:8px;padding:2px 4px;">
+          <button type="button" onclick="adjustZoom(-0.1)" class="icon-btn" style="width:26px;height:26px;">−</button>
+          <button type="button" id="zoomLabel" onclick="fitCanvasToWorkspace(); renderCanvas();" style="font-size:11px;font-weight:700;min-width:42px;">100%</button>
+          <button type="button" onclick="adjustZoom(0.1)" class="icon-btn" style="width:26px;height:26px;">+</button>
         </div>
+      </div>
+
+      <div class="studio-header-group">
+        <button type="button" onclick="toggleTheme()" title="Toggle Theme" class="icon-btn" id="studioThemeBtn">🌙</button>
+        <button type="button" onclick="saveRecentDesign(true)" class="btn-secondary desktop-only">Save</button>
+        <button type="button" onclick="toggleMobileInspector()" title="Inspector" class="icon-btn mobile-only" style="background:var(--surface-2);">🎛️</button>
+        <button type="button" onclick="openExportModal()" class="btn-primary" style="padding:8px 14px;">Export</button>
+      </div>
     </header>
-    <!-- Category Section -->
-    <div class="category-section">
-        <div class="section-header">
-            <h2 class="section-title editable-text">Browse <span class="editable-text">Software</span></h2>
+
+    <!-- Studio Body -->
+    <div class="studio-body">
+      <!-- Left Tool Rail -->
+      <aside class="tool-rail">
+        <button type="button" onclick="selectLeftTab('elements')" data-tab="elements" class="rail-btn active"><span class="rail-ico">★</span><span>Elements</span></button>
+        <button type="button" onclick="selectLeftTab('text')" data-tab="text" class="rail-btn"><span class="rail-ico" style="font-weight:900;">T</span><span>Text</span></button>
+        <button type="button" onclick="selectLeftTab('uploads')" data-tab="uploads" class="rail-btn"><span class="rail-ico">🖼️</span><span>Photos</span></button>
+        <button type="button" onclick="selectLeftTab('background')" data-tab="background" class="rail-btn"><span class="rail-ico">🎨</span><span>Bg</span></button>
+        <button type="button" onclick="selectLeftTab('layers')" data-tab="layers" class="rail-btn"><span class="rail-ico">📚</span><span>Layers</span></button>
+      </aside>
+
+      <!-- Left Drawer -->
+      <aside id="leftDrawer" class="left-drawer hidden">
+        <div class="drawer-head">
+          <h3 id="leftDrawerTitle" class="drawer-title">Elements</h3>
+          <button type="button" onclick="closeLeftDrawer()" class="icon-btn" style="width:28px;height:28px;">✕</button>
         </div>
-        <div class="category-tabs" id="categoryTabs">
-            <button class="category-tab active" data-category="all" onclick="filterByCategory('all', this)">All Software <span class="tab-count">12</span></button>
-            <button class="category-tab" data-category="development" onclick="filterByCategory('development', this)">💻 Development <span class="tab-count">2</span></button>
-            <button class="category-tab" data-category="design" onclick="filterByCategory('design', this)">🎨 Design <span class="tab-count">1</span></button>
-            <button class="category-tab" data-category="productivity" onclick="filterByCategory('productivity', this)">📋 Productivity <span class="tab-count">1</span></button>
-            <button class="category-tab" data-category="security" onclick="filterByCategory('security', this)">🔒 Security <span class="tab-count">2</span></button>
-            <button class="category-tab" data-category="multimedia" onclick="filterByCategory('multimedia', this)">🎬 Multimedia <span class="tab-count">2</span></button>
-            <button class="category-tab" data-category="utilities" onclick="filterByCategory('utilities', this)">🔧 Utilities <span class="tab-count">4</span></button>
+        <div class="drawer-body">
+          <div id="leftDrawerContent" class="drawer-content-stack"></div>
+          <!-- Quick-Action Bar (Below Add Curved Badge Text) -->
+          <div id="selectionQuickBar" class="quick-bar hidden">
+            <button type="button" id="quickEditTextBtn" onclick="openInlineTextEditor(getSelectedElement())" class="qb-btn primary hidden">✎ Edit Text</button>
+            <button type="button" id="quickEditPhotoBtn" onclick="toggleMobileInspector(true)" class="qb-btn photo hidden">🎨 Edit Photo</button>
+            <button type="button" onclick="duplicateSelected()" class="qb-btn">❐ Duplicate</button>
+            <button type="button" id="quickLockBtn" onclick="toggleSelectedLock()" class="qb-btn">🔓 Lock</button>
+            <button type="button" onclick="moveLayer(state.selectedId, 1)" class="qb-btn" title="Bring Forward">↑</button>
+            <button type="button" onclick="moveLayer(state.selectedId, -1)" class="qb-btn" title="Send Backward">↓</button>
+            <button type="button" onclick="deleteSelected()" class="qb-btn danger" title="Delete">🗑</button>
+          </div>
         </div>
-        <div class="controls-bar">
-            <span class="results-count" id="resultsCount">Showing <strong>12</strong> software</span>
-            <div class="view-controls">
-                <select class="sort-select" id="sortSelect" onchange="sortSoftware()">
-                    <option value="popular">Most Popular</option>
-                    <option value="rating">Highest Rated</option>
-                    <option value="newest">Newest First</option>
-                    <option value="name">Alphabetical</option>
-                    <option value="size">Size (Small First)</option>
-                </select>
-                <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid View">⊞</button>
-                <button class="view-btn" id="listBtn" onclick="setView('list')" title="List View">☰</button>
+      </aside>
+
+      <!-- Center Workspace -->
+      <main id="workspaceContainer" class="workspace">
+        <div id="dropOverlay" class="drop-overlay hidden">
+          <div class="drop-badge">Drop image to add to Sanva canvas</div>
+        </div>
+
+        <!-- Floating Color / Outline / Stroke Window inside Canvas -->
+        <div id="canvasColorWindow" class="canvas-color-win hidden">
+          <div class="ccw-head">
+            <span id="ccwTitle" class="ccw-title">Color</span>
+            <button type="button" onclick="closeCanvasColorWindow()" class="icon-btn" style="width:24px;height:24px;">✕</button>
+          </div>
+          <div id="ccwTabs" class="insp-grid-2"></div>
+          <div class="ccw-swatches" id="ccwSwatches"></div>
+          <div class="row-between">
+            <span style="font-size:11px;font-weight:700;color:var(--text-muted);">Custom</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input id="ccwHexInput" type="text" maxlength="7" class="text-input" style="width:76px;padding:4px 6px;font-family:monospace;font-size:11px;" oninput="applyCanvasWindowColor(this.value, false)" onchange="commitHistory()" />
+              <input id="ccwPickerInput" type="color" class="color-input" style="width:28px;height:28px;" oninput="applyCanvasWindowColor(this.value, false)" onchange="commitHistory()" />
             </div>
+          </div>
         </div>
+
+        <div class="canvas-wrap checkerboard">
+          <canvas id="editorCanvas"></canvas>
+        </div>
+      </main>
+
+      <!-- Right Contextual Inspector (Desktop Sidebar / Mobile Bottom Sheet) -->
+      <aside id="rightInspector" class="right-inspector">
+        <div class="drawer-head">
+          <h3 id="inspectorTitle" class="drawer-title">Inspector</h3>
+          <button type="button" onclick="toggleMobileInspector(false)" class="btn-secondary mobile-only" style="padding:4px 10px;">Done ✕</button>
+        </div>
+        <div id="inspectorContent" class="inspector-body"></div>
+      </aside>
     </div>
+  </div>
 
-    <!-- Software Grid -->
-    <div class="software-grid" id="softwareGrid"></div>
-
-    <!-- Modal -->
-    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-        <div class="modal" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h3 id="modalTitle">Software Details</h3>
-                <button class="modal-close" onclick="closeModal()">✕</button>
-            </div>
-            <div class="modal-body" id="modalBody">
-                <!-- Dynamic content -->
-            </div>
+  <!-- ========================================================= -->
+  <!-- MODALS                                                    -->
+  <!-- ========================================================= -->
+  <div id="customSizeModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Custom Canvas Size</h3>
+        <button type="button" onclick="closeCustomSizeModal()" class="icon-btn">✕</button>
+      </div>
+      <div class="insp-grid-2">
+        <div>
+          <label class="form-label" for="customW">Width (px)</label>
+          <input id="customW" type="number" class="text-input" value="1024" min="32" max="2048" />
         </div>
+        <div>
+          <label class="form-label" for="customH">Height (px)</label>
+          <input id="customH" type="number" class="text-input" value="1024" min="32" max="2048" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" onclick="closeCustomSizeModal()" class="btn-secondary">Cancel</button>
+        <button type="button" onclick="applyCustomSize()" class="btn-primary">Apply</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Toast Container -->
-    <div class="toast-container" id="toastContainer"><div class="toast info">
-                <span class="toast-icon">ℹ️</span>
-                <div class="toast-content">
-                    <h5>Edit Mode ON</h5>
-                    <p>Click on any text, image, or link to edit it</p>
-                </div>
-            </div></div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <div class="logo-icon">🖥️</div>
-                        <div class="logo-text editable-text">Software<span>Hub</span></div>
-                    </a>
-                    <p class="editable-text">Your one-stop destination for discovering, trying, and downloading the best software tools. Curated, verified, and trusted by millions of users worldwide.</p>
-                </div>
-                <div class="footer-col">
-                    <h4 class="editable-text">Categories</h4>
-                    <a href="#" class="">Development</a>
-                    <a href="#" class="">Design</a>
-                    <a href="#" class="">Productivity</a>
-                    <a href="#" class="">Security</a>
-                    <a href="#" class="">Multimedia</a>
-                    <a href="#" class="">Utilities</a>
-                </div>
-                <div class="footer-col">
-                    <h4 class="editable-text">Resources</h4>
-                    <a href="#" class="">Documentation</a>
-                    <a href="#" class="">API Reference</a>
-                    <a href="#" class="">Community Forum</a>
-                    <a href="#" class="">Blog</a>
-                    <a href="#" class="">Tutorials</a>
-                </div>
-                <div class="footer-col">
-                    <h4 class="editable-text">Company</h4>
-                    <a href="#" class="">About Us</a>
-                    <a href="#" class="">Careers</a>
-                    <a href="#" class="">Privacy Policy</a>
-                    <a href="#" class="">Terms of Service</a>
-                    <a href="#" class="">Contact</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="editable-text">© 2026 SoftwareHub. All rights reserved.</p>
-                <div class="social-links">
-                    <a href="#" class="social-link" title="Twitter"></a>
-                    <a href="#" class="social-link" title="GitHub"></a>
-                    <a href="#" class="social-link" title="Discord"></a>
-                    <a href="#" class="social-link" title="YouTube">▶</a>
-                </div>
-            </div>
+  <div id="exportModal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3>Export Sanva Design</h3>
+        <button type="button" onclick="closeExportModal()" class="icon-btn">✕</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--surface-2);padding:14px;border-radius:14px;">
+        <div class="checkerboard" style="width:120px;height:120px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);flex-shrink:0;">
+          <img id="exportPreviewImg" alt="Export Preview" style="max-width:100%;max-height:100%;object-fit:contain;" />
         </div>
-    </footer>
+        <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:12px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
+            <input id="exportTransparentChk" type="checkbox" onchange="refreshExportPreview()" />
+            Transparent background (PNG)
+          </label>
+          <div class="slider-row">
+            <div class="slider-head"><span>JPG Quality</span><span id="jpgQualityLabel">92%</span></div>
+            <input id="jpgQualitySlider" type="range" min="10" max="100" value="92" oninput="document.getElementById('jpgQualityLabel').textContent = this.value + '%'" />
+          </div>
+          <div class="insp-grid-2">
+            <button type="button" onclick="downloadDesign('png')" class="btn-primary">Download PNG</button>
+            <button type="button" onclick="downloadDesign('jpeg')" class="btn-secondary">Download JPG</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="insp-label">Multi-Size Icon Pack (PNG)</p>
+        <div id="iconPackGrid" class="el-grid-4"></div>
+      </div>
+    </div>
+  </div>
 
-    
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="confirmTitle" style="margin:0;font-size:17px;font-weight:800;">Confirm Action</h3>
+      <p id="confirmMessage" style="margin:0;font-size:13px;color:var(--text-muted);"></p>
+      <div class="modal-actions">
+        <button type="button" onclick="closeConfirmModal()" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="btn-danger" style="background:var(--danger);color:#fff;">Confirm</button>
+      </div>
+    </div>
+  </div>
 
+  <input id="globalFileInput" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,.bmp,.ico,.avif,.tif,.tiff,.jfif,.heic,.heif,.apng" multiple class="hidden" onchange="handleFileUpload([...this.files]); this.value='';" />
+  <div id="toastContainer" class="toast-wrap"></div>
+
+  
 
 <script src="script.js"></script></body></html>
