@@ -496,7 +496,7 @@
         mainCanvas.height = state.height;
         const aspect = state.width / state.height;
         canvasFrameBox.style.aspectRatio = `${state.width} / ${state.height}`;
-        canvasFrameBox.style.width = `min(100%, 620px, calc((68vh - 24px) * ${aspect}))`;
+        canvasFrameBox.style.width = `min(100%, 620px, calc((var(--stage-h, 68vh) - 20px) * ${aspect}))`;
         canvasFrameBox.style.maxWidth = '100%';
         canvasFrameBox.style.height = 'auto';
         updateMetaBadge();
@@ -2704,8 +2704,11 @@
         } catch (e) {}
     }
 
-    // Init
-    window.onload = () => {
+    // Init (runs immediately on DOM ready to prevent load-time layout shift)
+    let appInitialized = false;
+    function initApp() {
+        if (appInitialized) return;
+        appInitialized = true;
         setLanguage('en', false);
         applyCanvasDimensions();
         syncBgSidebarUI();
@@ -2719,4 +2722,10 @@
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => renderCard());
         else renderCard();
         showFirstTimeNotification();
-    };
+    }
+    window.onload = initApp;
+    if (document.readyState && document.readyState !== 'loading') {
+        initApp();
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', initApp);
+    }

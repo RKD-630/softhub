@@ -1,4 +1,17 @@
-body {
+:root {
+            --stage-h: 45dvh;
+        }
+        @media (min-width: 640px) {
+            :root { --stage-h: 54dvh; }
+        }
+        @media (min-width: 1024px) {
+            :root { --stage-h: 68vh; }
+        }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        body {
             font-family: 'Noto Sans Devanagari', 'Mukta', sans-serif;
             background-color: #060913;
             color: #f1f5f9;
