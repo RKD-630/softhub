@@ -34,8 +34,8 @@
             </div>
 
             <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto touch-pan-x no-scrollbar w-full sm:w-auto">
-                <!-- Bilingual Language Switcher (हिं | EN) -->
-                <button id="btnLangToggle" title="भाषा बदलें / Switch Language" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+                <!-- Bilingual Language Switcher (हिं | EN) - Desktop only -->
+                <button id="btnLangToggle" title="भाषा बदलें / Switch Language" class="hidden sm:flex shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-xs font-extrabold items-center gap-1.5 transition cursor-pointer shadow-sm">
                     <span>🌐</span>
                     <span id="langPillHi" class="px-1.5 py-0.5 rounded-md bg-amber-500 text-slate-950 transition">हिं</span>
                     <span class="text-slate-500">|</span>
@@ -52,6 +52,9 @@
                 <button id="btnRedo" title="Redo (Ctrl+Y)" data-i18n-title="titleRedo" class="shrink-0 whitespace-nowrap px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer">↷</button>
                 <button id="btnShare" class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-sky-300 transition flex items-center gap-1 cursor-pointer">
                     <span>📤</span><span data-i18n="btnShare" class="hidden sm:inline">शेयर</span>
+                </button>
+                <button id="btnFullscreen" title="Full Screen (2 Clicks)" data-i18n-title="titleFullscreen" class="shrink-0 whitespace-nowrap px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1 cursor-pointer">
+                    <span id="fsIcon">⛶</span><span id="fsLabel" data-i18n="btnFullscreen" class="hidden sm:inline">Full Screen</span>
                 </button>
                 <button id="btnDownload" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-orange-500/25 transition flex items-center gap-1.5 cursor-pointer">
                     <span>⬇️</span><span data-i18n="btnDownload">HD PNG</span>
@@ -101,6 +104,9 @@
 
         <!-- RIGHT: 7-TAB STUDIO CONTROLS PANEL -->
         <section class="lg:col-span-6 xl:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <!-- Mobile Text/Field Input Bar (Above Options Strip & Tabs on Mobile) -->
+            <div id="mobileInputRow" class="hidden order-0 lg:hidden bg-slate-950 border-b border-slate-800 px-2.5 py-2"></div>
+
             <!-- Mobile One-Line Draggable Options Strip (Above Tabs on Mobile) -->
             <div id="mobileTabStrip" class="order-1 lg:hidden flex flex-nowrap items-center gap-2 overflow-x-auto touch-pan-x no-scrollbar bg-slate-950/95 border-b border-slate-800 px-2.5 py-2 select-none cursor-grab active:cursor-grabbing"></div>
 

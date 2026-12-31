@@ -69,7 +69,8 @@
             phVcWebsite: 'वेबसाइट', phVcAddress: 'दुकान / ऑफिस का पता',
             lblVcShowLogo: 'लोगो दिखाएं',
             btnUploadFrame: '🖼️ ब्राउज़ / नया फ्रेम अपलोड करें',
-            btnUploadCorner: '💠 ब्राउज़ / नया कॉर्नर अपलोड करें'
+            btnUploadCorner: '💠 ब्राउज़ / नया कॉर्नर अपलोड करें',
+            btnFullscreen: 'फुल स्क्रीन', btnExitFullscreen: 'बाहर निकलें', titleFullscreen: 'फुल स्क्रीन (2 क्लिक)'
         },
         en: {
             appTitle: 'Greeting Card Maker - Ultimate Pro',
@@ -130,7 +131,8 @@
             phVcWebsite: 'Website', phVcAddress: 'Office / Shop Address',
             lblVcShowLogo: 'Show Logo',
             btnUploadFrame: '🖼️ Browse / Upload Frame (PNG)',
-            btnUploadCorner: '💠 Browse / Upload Corner (PNG)'
+            btnUploadCorner: '💠 Browse / Upload Corner (PNG)',
+            btnFullscreen: 'Full Screen', btnExitFullscreen: 'Exit Full', titleFullscreen: 'Full Screen (2 Clicks)'
         }
     };
 
@@ -1859,6 +1861,8 @@
     function syncTextEditorUI() {
         const t = state.texts.find(x => x.id === state.activeTextId); if (!t) return;
         document.getElementById('txtContent').value = t.text;
+        const mTxt = document.getElementById('mobileTxtContent');
+        if (mTxt) mTxt.value = t.text;
         document.getElementById('txtSize').value = t.size; document.getElementById('valTxtSize').textContent = `${t.size}px`;
         document.getElementById('txtShadow').value = t.shadow; document.getElementById('valTxtShadow').textContent = t.shadow;
         document.getElementById('txtColor').value = t.color; document.getElementById('txtStrokeColor').value = t.strokeColor;
@@ -1917,7 +1921,69 @@
             strip.appendChild(b);
         };
 
+        const addColorChip = (label, value, onInput) => {
+            const w = document.createElement('label');
+            w.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-xl border border-slate-700 bg-slate-900 text-xs font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer';
+            const inp = document.createElement('input');
+            inp.type = 'color'; inp.value = value || '#ffffff';
+            inp.className = 'w-5 h-5 rounded cursor-pointer bg-transparent';
+            inp.oninput = e => onInput(e.target.value);
+            const sp = document.createElement('span');
+            sp.textContent = label;
+            w.appendChild(inp); w.appendChild(sp);
+            strip.appendChild(w);
+        };
+
+        const addRangeChip = (label, min, max, value, onInput) => {
+            const w = document.createElement('div');
+            w.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-xl border border-slate-700 bg-slate-900 text-[11px] font-bold text-slate-200 flex items-center gap-1.5';
+            const sp = document.createElement('span');
+            sp.textContent = label;
+            const inp = document.createElement('input');
+            inp.type = 'range'; inp.min = String(min); inp.max = String(max); inp.value = String(value);
+            inp.className = 'w-20 accent-amber-500';
+            inp.oninput = e => onInput(parseInt(e.target.value, 10));
+            w.appendChild(sp); w.appendChild(inp);
+            strip.appendChild(w);
+        };
+
+        const inputRow = document.getElementById('mobileInputRow');
+        if (inputRow) {
+            inputRow.innerHTML = '';
+            inputRow.classList.add('hidden');
+        }
+
         if (tab === 'tab-theme') {
+            if (inputRow && state.visiting.active) {
+                inputRow.classList.remove('hidden');
+                const rowWrap = document.createElement('div');
+                rowWrap.className = 'flex flex-nowrap items-center gap-2 overflow-x-auto touch-pan-x no-scrollbar';
+                [
+                    ['vcInputCompany', 'company', dict.phVcCompany],
+                    ['vcInputTagline', 'tagline', dict.phVcTagline],
+                    ['vcInputName', 'name', dict.phVcName],
+                    ['vcInputRole', 'role', dict.phVcRole],
+                    ['vcInputPhone', 'phone', dict.phVcPhone],
+                    ['vcInputEmail', 'email', dict.phVcEmail],
+                    ['vcInputWebsite', 'website', dict.phVcWebsite],
+                    ['vcInputAddress', 'address', dict.phVcAddress]
+                ].forEach(([srcId, key, ph]) => {
+                    const inp = document.createElement('input');
+                    inp.type = 'text';
+                    inp.value = state.visiting[key] || '';
+                    inp.placeholder = ph;
+                    inp.className = 'shrink-0 w-40 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-emerald-400 focus:outline-none';
+                    inp.oninput = e => {
+                        state.visiting[key] = e.target.value;
+                        const desk = document.getElementById(srcId);
+                        if (desk) desk.value = e.target.value;
+                        updateVisitingFieldTexts();
+                    };
+                    rowWrap.appendChild(inp);
+                });
+                inputRow.appendChild(rowWrap);
+                enableHorizontalDrag(rowWrap);
+            }
             addChip(dict.btnQuickNew, { accent: 'emerald', onClick: openNewCardModal });
             THEMES.forEach((th, idx) => {
                 addChip(`${th.icon} ${isEn ? th.nameEn : th.name}`, {
@@ -1946,6 +2012,25 @@
                     }
                 });
             });
+            if (state.bgMode !== 'transparent') {
+                addColorChip(dict.lblColor1, state.bgColor1, val => { state.bgColor1 = val; document.getElementById('bgColor1').value = val; renderCard(); });
+            }
+            if (state.bgMode === 'gradient') {
+                addColorChip(dict.lblColor2, state.bgColor2, val => { state.bgColor2 = val; document.getElementById('bgColor2').value = val; renderCard(); });
+                addChip(state.bgGradientType === 'radial' ? dict.optRadial : dict.optLinear, {
+                    onClick: () => {
+                        state.bgGradientType = state.bgGradientType === 'radial' ? 'linear' : 'radial';
+                        document.getElementById('bgGradientType').value = state.bgGradientType;
+                        renderCard(); renderMobileTabStrip();
+                    }
+                });
+                addRangeChip(dict.lblAngle, 0, 360, state.bgGradientAngle, val => {
+                    state.bgGradientAngle = val;
+                    document.getElementById('bgGradientAngle').value = val;
+                    document.getElementById('valSideAngle').textContent = `${val}°`;
+                    renderCard();
+                });
+            }
             addChip(isEn ? '🖼️ Custom BG' : '🖼️ कस्टम BG', { onClick: () => document.getElementById('inputCustomBg').click() });
             if (state.customBgImg) {
                 addChip(`✕ ${dict.btnRemove}`, { onClick: () => { document.getElementById('btnClearCustomBg').click(); renderMobileTabStrip(); } });
@@ -1957,15 +2042,9 @@
                     cb.checked = !cb.checked; state.sparkles.visible = cb.checked; renderCard(); renderMobileTabStrip();
                 }
             });
-            if (state.bgMode === 'gradient') {
-                addChip(state.bgGradientType === 'radial' ? dict.optRadial : dict.optLinear, {
-                    onClick: () => {
-                        state.bgGradientType = state.bgGradientType === 'radial' ? 'linear' : 'radial';
-                        document.getElementById('bgGradientType').value = state.bgGradientType;
-                        renderCard(); renderMobileTabStrip();
-                    }
-                });
-            }
+            addRangeChip(isEn ? 'Sparkles' : 'सितारे', 10, 150, state.sparkles.count, val => {
+                state.sparkles.count = val; document.getElementById('sparkleCount').value = val; renderCard();
+            });
             if (state.visiting.active) {
                 [['left', dict.vcLayoutLeft], ['center', dict.vcLayoutCenter], ['split', dict.vcLayoutSplit]].forEach(([lay, lbl]) => {
                     addChip(lbl, {
@@ -1977,6 +2056,17 @@
                             renderMobileTabStrip();
                         }
                     });
+                });
+                addColorChip(dict.lblAccent, state.visiting.accentColor, val => {
+                    state.visiting.accentColor = val; state.frame.color = val; state.corner.color = val;
+                    document.getElementById('vcAccentColor').value = val;
+                    document.getElementById('frameColor').value = val;
+                    document.getElementById('cornerColor').value = val;
+                    renderCard();
+                });
+                addChip(`${isEn ? 'Logo' : 'लोगो'}: ${state.logo.visible ? 'ON' : 'OFF'}`, {
+                    active: state.logo.visible, accent: 'emerald',
+                    onClick: () => { document.getElementById('vcToggleLogo').click(); renderMobileTabStrip(); }
                 });
                 addChip(dict.btnUploadLogo, { accent: 'emerald', onClick: () => document.getElementById('vcInputLogo').click() });
             }
@@ -1994,6 +2084,10 @@
                     onClick: () => { const b = document.getElementById('frameGrid')?.children[FRAMES.length + idx]; if (b) b.click(); renderMobileTabStrip(); }
                 });
             });
+            addColorChip(dict.lblColor, state.frame.color, val => { state.frame.color = val; document.getElementById('frameColor').value = val; renderCard(); });
+            addRangeChip(dict.lblThickness, 2, 18, state.frame.thickness, val => { state.frame.thickness = val; document.getElementById('frameThickness').value = val; renderCard(); });
+            addRangeChip(dict.lblInset, 0, 90, state.frame.inset, val => { state.frame.inset = val; document.getElementById('frameInset').value = val; renderCard(); });
+            addRangeChip(dict.lblOpacity, 15, 100, Math.round(state.frame.opacity * 100), val => { state.frame.opacity = val / 100; document.getElementById('frameOpacity').value = val; renderCard(); });
             if (state.frame.type.startsWith('custom-frame-')) {
                 addChip(`✕ ${dict.btnRemove}`, { onClick: () => document.getElementById('btnClearCustomFrame').click() });
             }
@@ -2031,6 +2125,9 @@
                     onClick: () => { const b = document.getElementById('cornerGrid')?.children[CORNERS.length + idx]; if (b) b.click(); renderMobileTabStrip(); }
                 });
             });
+            addColorChip(dict.lblColor, state.corner.color, val => { state.corner.color = val; document.getElementById('cornerColor').value = val; renderCard(); });
+            addRangeChip(dict.lblCornerSize, 60, 240, state.corner.size, val => { state.corner.size = val; document.getElementById('cornerSize').value = val; renderCard(); });
+            addRangeChip(dict.lblOpacity, 15, 100, Math.round(state.corner.opacity * 100), val => { state.corner.opacity = val / 100; document.getElementById('cornerOpacity').value = val; renderCard(); });
             if (state.corner.type.startsWith('custom-corner-')) {
                 addChip(`✕ ${dict.btnRemove}`, { onClick: () => document.getElementById('btnClearCustomCorner').click() });
             }
@@ -2044,7 +2141,32 @@
                     onClick: () => { const b = document.getElementById('centerGrid')?.children[idx]; if (b) b.click(); renderMobileTabStrip(); }
                 });
             });
+            if (activeC) {
+                addColorChip(dict.lblColor, activeC.color, val => { activeC.color = val; document.getElementById('centerColor').value = val; renderCard(); });
+                addRangeChip(dict.lblSize, 35, 170, Math.round(activeC.scale * 100), val => { activeC.scale = val / 100; document.getElementById('centerScale').value = val; renderCard(); });
+                addRangeChip(dict.lblOpacity, 15, 100, Math.round(activeC.opacity * 100), val => { activeC.opacity = val / 100; document.getElementById('centerOpacity').value = val; renderCard(); });
+                addRangeChip(dict.lblGlow, 0, 40, activeC.glow, val => { activeC.glow = val; document.getElementById('centerGlow').value = val; renderCard(); });
+            }
         } else if (tab === 'tab-fonts') {
+            const curT = getTxt();
+            if (inputRow && curT) {
+                inputRow.classList.remove('hidden');
+                const ta = document.createElement('textarea');
+                ta.id = 'mobileTxtContent';
+                ta.rows = 1;
+                ta.value = curT.text;
+                ta.placeholder = dict.phTxtContent;
+                ta.className = 'w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none resize-none';
+                ta.oninput = e => {
+                    const t = getTxt();
+                    if (t) {
+                        t.text = e.target.value;
+                        document.getElementById('txtContent').value = e.target.value;
+                        renderCard();
+                    }
+                };
+                inputRow.appendChild(ta);
+            }
             addChip(dict.btnAddText, { accent: 'emerald', onClick: () => { document.getElementById('btnAddText').click(); renderMobileTabStrip(); } });
             state.texts.forEach(t => {
                 addChip(isEn && t.labelEn ? t.labelEn : t.label, {
@@ -2052,7 +2174,18 @@
                     onClick: () => { state.activeTextId = t.id; state.selectedId = t.id; renderTextLayerPills(); syncTextEditorUI(); updateSelectedUI(); renderCard(); renderMobileTabStrip(); }
                 });
             });
-            const curT = getTxt();
+            if (curT) {
+                addColorChip(dict.lblColor, curT.color, val => {
+                    curT.color = val; curT.goldGrad = false;
+                    document.getElementById('txtColor').value = val;
+                    document.getElementById('txtGoldGrad').checked = false;
+                    renderCard();
+                });
+                addColorChip(dict.lblOutline, curT.strokeColor, val => { curT.strokeColor = val; document.getElementById('txtStrokeColor').value = val; renderCard(); });
+                addRangeChip(dict.lblSize, 18, 175, curT.size, val => { curT.size = val; document.getElementById('txtSize').value = val; document.getElementById('valTxtSize').textContent = `${val}px`; renderCard(); });
+                addRangeChip(dict.lblShadow, 0, 40, curT.shadow, val => { curT.shadow = val; document.getElementById('txtShadow').value = val; document.getElementById('valTxtShadow').textContent = val; renderCard(); });
+                addRangeChip(dict.lblThickness, 0, 16, curT.strokeWidth, val => { curT.strokeWidth = val; document.getElementById('txtStrokeWidth').value = val; renderCard(); });
+            }
             addChip(dict.lblGoldGrad, {
                 active: !!curT?.goldGrad,
                 onClick: () => {
@@ -2074,7 +2207,7 @@
                 addChip(lbl, {
                     onClick: () => {
                         const t = getTxt();
-                        if (t) { t.text = msg; syncTextEditorUI(); renderCard(); }
+                        if (t) { t.text = msg; syncTextEditorUI(); renderCard(); renderMobileTabStrip(); }
                     }
                 });
             });
@@ -2090,8 +2223,9 @@
             addChip(`🖼️ ${dict.btnGallery}`, { onClick: () => document.getElementById('inputUserPhoto').click() });
             addChip(dict.btnAutoAI, { onClick: () => document.getElementById('btnAutoRemoveBg').click() });
             addChip(dict.btnBgStudio, { onClick: () => document.getElementById('btnOpenBgStudio').click() });
-            addChip(dict.btnFlip, { onClick: () => document.getElementById('btnFlipPhoto').click() });
-            addChip(dict.btnResetPos, { onClick: () => document.getElementById('btnResetPhotoPos').click() });
+            addRangeChip(isEn ? 'Edge Blur' : 'एज ब्लर', 0, 35, state.photo.feather, val => { state.photo.feather = val; document.getElementById('sliderFeather').value = val; document.getElementById('valFeather').textContent = `${val}px`; rebuildProcessedPortrait(); renderCard(); });
+            addRangeChip(isEn ? 'Edge Trim' : 'किनारा', 0, 15, state.photo.choke, val => { state.photo.choke = val; document.getElementById('sliderChoke').value = val; document.getElementById('valChoke').textContent = `${val}px`; rebuildProcessedPortrait(); renderCard(); });
+            addRangeChip(isEn ? 'Bottom Fade' : 'नीचे फेड', 0, 60, state.photo.bottomFade, val => { state.photo.bottomFade = val; document.getElementById('sliderBottomFade').value = val; document.getElementById('valBottomFade').textContent = `${val}%`; rebuildProcessedPortrait(); renderCard(); });
             addChip(`${isEn ? '✨ Aura Glow' : '✨ ग्लो'}: ${state.photo.glowEnabled ? 'ON' : 'OFF'}`, {
                 active: state.photo.glowEnabled,
                 onClick: () => {
@@ -2099,10 +2233,45 @@
                     cb.checked = !cb.checked; state.photo.glowEnabled = cb.checked; renderCard(); renderMobileTabStrip();
                 }
             });
+            addColorChip(dict.lblGlow, state.photo.glowColor, val => { state.photo.glowColor = val; document.getElementById('inputGlowColor').value = val; renderCard(); });
+            addRangeChip(dict.lblGlow, 0, 45, state.photo.glowSize, val => { state.photo.glowSize = val; document.getElementById('sliderGlow').value = val; renderCard(); });
+            addRangeChip(dict.lblSize, 35, 220, Math.round(state.photo.scale * 100), val => { state.photo.scale = val / 100; document.getElementById('sliderPhotoScale').value = val; renderCard(); });
+            addRangeChip(dict.lblRotate, -45, 45, state.photo.rotate, val => { state.photo.rotate = val; document.getElementById('sliderPhotoRotate').value = val; renderCard(); });
+            addRangeChip(dict.lblBrightness, 60, 150, state.photo.brightness, val => { state.photo.brightness = val; document.getElementById('sliderBrightness').value = val; renderCard(); });
+            addRangeChip(dict.lblContrast, 60, 150, state.photo.contrast, val => { state.photo.contrast = val; document.getElementById('sliderContrast').value = val; renderCard(); });
+            addChip(dict.btnFlip, { onClick: () => document.getElementById('btnFlipPhoto').click() });
+            addChip(dict.btnResetPos, { onClick: () => document.getElementById('btnResetPhotoPos').click() });
             if (state.photo.hasPhoto) {
                 addChip(`🗑️ ${dict.btnRemove}`, { onClick: () => { document.getElementById('btnRemovePhoto').click(); renderMobileTabStrip(); } });
             }
         } else if (tab === 'tab-footer') {
+            if (inputRow) {
+                inputRow.classList.remove('hidden');
+                const rowWrap = document.createElement('div');
+                rowWrap.className = 'flex flex-nowrap items-center gap-2 overflow-x-auto touch-pan-x no-scrollbar';
+                [
+                    ['inputMemberName', 'memberName', dict.phMemberName],
+                    ['inputSocial1', 'social1', 'Facebook / X'],
+                    ['inputSocial2', 'social2', 'Instagram / YouTube'],
+                    ['inputWebsite', 'website', dict.phWebsite],
+                    ['inputSideCredit', 'sideCredit', dict.phSideCredit]
+                ].forEach(([srcId, key, ph]) => {
+                    const inp = document.createElement('input');
+                    inp.type = 'text';
+                    inp.value = state.footer[key] || '';
+                    inp.placeholder = ph;
+                    inp.className = 'shrink-0 w-40 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none';
+                    inp.oninput = e => {
+                        state.footer[key] = e.target.value;
+                        const desk = document.getElementById(srcId);
+                        if (desk) desk.value = e.target.value;
+                        renderCard();
+                    };
+                    rowWrap.appendChild(inp);
+                });
+                inputRow.appendChild(rowWrap);
+                enableHorizontalDrag(rowWrap);
+            }
             addChip(`${isEn ? 'Footer' : 'फुटर'}: ${state.footer.visible ? 'ON' : 'OFF'}`, {
                 active: state.footer.visible,
                 onClick: () => {
@@ -2110,6 +2279,10 @@
                     cb.checked = !cb.checked; state.footer.visible = cb.checked; renderCard(); renderMobileTabStrip();
                 }
             });
+            addColorChip(dict.lblStrip, state.footer.bgColor, val => { state.footer.bgColor = val; document.getElementById('footerBgColor').value = val; renderCard(); });
+            addColorChip(dict.lblBorder, state.footer.stripeColor, val => { state.footer.stripeColor = val; document.getElementById('footerStripeColor').value = val; renderCard(); });
+            addColorChip(dict.lblText, state.footer.textColor, val => { state.footer.textColor = val; document.getElementById('footerTextColor').value = val; renderCard(); });
+            addRangeChip(dict.lblFooterH, 55, 130, state.footer.height, val => { state.footer.height = val; document.getElementById('footerHeight').value = val; renderCard(); });
             addChip(`${isEn ? 'Logo' : 'लोगो'}: ${state.logo.visible ? 'ON' : 'OFF'}`, {
                 active: state.logo.visible,
                 onClick: () => {
@@ -2117,6 +2290,7 @@
                     cb.checked = !cb.checked; state.logo.visible = cb.checked; renderCard(); renderMobileTabStrip();
                 }
             });
+            addRangeChip(dict.lblSize, 55, 160, state.logo.size, val => { state.logo.size = val; document.getElementById('logoSize').value = val; renderCard(); });
             addChip(`🪷 ${dict.btnUploadLogo}`, { accent: 'emerald', onClick: () => document.getElementById('inputLogo').click() });
             addChip(dict.btnDefault, { onClick: () => document.getElementById('btnResetLogo').click() });
         }
@@ -2127,6 +2301,7 @@
         el._hDragInit = true;
         let isDown = false, startX = 0, scrollStart = 0, dragged = false;
         el.addEventListener('mousedown', e => {
+            if (e.target && e.target.closest && e.target.closest('input, select, textarea, label')) return;
             isDown = true; dragged = false;
             startX = e.pageX; scrollStart = el.scrollLeft;
         });
@@ -2136,7 +2311,10 @@
             if (Math.abs(dx) > 5) dragged = true;
             if (dragged) el.scrollLeft = scrollStart - dx;
         });
-        window.addEventListener('mouseup', () => { isDown = false; });
+        window.addEventListener('mouseup', () => {
+            isDown = false;
+            if (dragged) setTimeout(() => { dragged = false; }, 0);
+        });
         el.addEventListener('click', e => {
             if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
         }, true);
@@ -2449,6 +2627,66 @@
             }
         }, 'image/png');
     };
+
+    // Full Screen (enters Full Screen after 2 clicks)
+    let fsClickCount = 0;
+    let fsResetTimer = null;
+    function updateFullscreenUI() {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        const btn = document.getElementById('btnFullscreen');
+        const icon = document.getElementById('fsIcon');
+        const lbl = document.getElementById('fsLabel');
+        if (!btn) return;
+        const dict = I18N[state.lang];
+        if (isFs) {
+            btn.classList.add('border-emerald-400', 'text-emerald-300', 'bg-emerald-500/15');
+            btn.classList.remove('border-amber-400', 'text-amber-300', 'border-slate-700', 'text-slate-200');
+            if (icon) icon.textContent = '🗗';
+            if (lbl) lbl.textContent = dict.btnExitFullscreen;
+        } else if (fsClickCount === 1) {
+            btn.classList.add('border-amber-400', 'text-amber-300');
+            btn.classList.remove('border-emerald-400', 'text-emerald-300', 'bg-emerald-500/15', 'border-slate-700', 'text-slate-200');
+            if (icon) icon.textContent = '⛶ 1/2';
+            if (lbl) lbl.textContent = dict.btnFullscreen;
+        } else {
+            btn.classList.add('border-slate-700', 'text-slate-200');
+            btn.classList.remove('border-amber-400', 'text-amber-300', 'border-emerald-400', 'text-emerald-300', 'bg-emerald-500/15');
+            if (icon) icon.textContent = '⛶';
+            if (lbl) lbl.textContent = dict.btnFullscreen;
+        }
+    }
+    document.getElementById('btnFullscreen').onclick = async () => {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (isFs) {
+            fsClickCount = 0;
+            clearTimeout(fsResetTimer);
+            const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exitFn) {
+                try { await exitFn.call(document); } catch (e) {}
+            }
+            updateFullscreenUI();
+            return;
+        }
+        fsClickCount += 1;
+        clearTimeout(fsResetTimer);
+        if (fsClickCount < 2) {
+            updateFullscreenUI();
+            showToast(state.lang === 'en' ? 'Tap Full Screen once more (2/2) to enter full screen' : 'फुल स्क्रीन के लिए एक बार और क्लिक करें (2/2)', 'info');
+            fsResetTimer = setTimeout(() => { fsClickCount = 0; updateFullscreenUI(); }, 2500);
+            return;
+        }
+        fsClickCount = 0;
+        const root = document.documentElement;
+        const reqFn = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (reqFn) {
+            try { await reqFn.call(root); } catch (e) {
+                showToast(state.lang === 'en' ? 'Full screen is blocked by browser.' : 'ब्राउज़र में फुल स्क्रीन ब्लॉक है।', 'error');
+            }
+        }
+        updateFullscreenUI();
+    };
+    document.addEventListener('fullscreenchange', updateFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
 
     // Init
     window.onload = () => {
