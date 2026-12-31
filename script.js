@@ -1298,6 +1298,12 @@
         const dict = I18N[state.lang];
         document.getElementById('selectedBadge').textContent = box ? `${dict.selectedPrefix}${box.label}` : dict.noneSelected;
         document.getElementById('layerQuickBar').classList.toggle('hidden', !box);
+        const topDel = document.getElementById('btnTopDelete');
+        if (topDel) {
+            topDel.classList.toggle('opacity-60', !box);
+            topDel.classList.toggle('border-red-500/40', !!box);
+            topDel.classList.toggle('bg-red-500/15', !!box);
+        }
     }
 
     function captureInit(id) {
@@ -1920,14 +1926,14 @@
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
         const panel = document.getElementById(tabId);
         if (panel) panel.classList.remove('hidden');
-        renderMobileTabStrip();
+        renderMobileTabStrip(true);
     }
 
-    function renderMobileTabStrip() {
+    function renderMobileTabStrip(resetScroll = false) {
         const strip = document.getElementById('mobileTabStrip');
         if (!strip) return;
+        const prevScroll = strip.scrollLeft || 0;
         strip.innerHTML = '';
-        strip.scrollLeft = 0;
         const isEn = state.lang === 'en';
         const dict = I18N[state.lang];
         const tab = state.activeTab || 'tab-theme';
@@ -2318,12 +2324,21 @@
             addChip(`🪷 ${dict.btnUploadLogo}`, { accent: 'emerald', onClick: () => document.getElementById('inputLogo').click() });
             addChip(dict.btnDefault, { onClick: () => document.getElementById('btnResetLogo').click() });
         }
+        if (resetScroll) {
+            strip.scrollLeft = 0;
+            if (typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(() => { strip.scrollLeft = 0; });
+            }
+        } else {
+            strip.scrollLeft = prevScroll;
+        }
     }
 
     function enableHorizontalDrag(el) {
         if (!el || el._hDragInit) return;
         el._hDragInit = true;
         let isDown = false, startX = 0, scrollStart = 0, dragged = false;
+        el.addEventListener('touchstart', () => { isDown = false; dragged = false; }, { passive: true });
         el.addEventListener('mousedown', e => {
             if (e.target && e.target.closest && e.target.closest('input, select, textarea, label')) return;
             isDown = true; dragged = false;
@@ -2358,16 +2373,32 @@
         };
     });
 
-    document.getElementById('btnDeselect').onclick = () => { state.selectedId = null; updateSelectedUI(); renderCard(); };
-    document.getElementById('btnDeleteSel').onclick = () => {
-        const id = state.selectedId; if (!id) return;
+    function deleteSelectedItem() {
+        const id = state.selectedId;
+        if (!id) {
+            showToast(state.lang === 'en' ? 'Select an item on the card first to delete.' : 'हटाने के लिए पहले कार्ड पर किसी आइटम को चुनें।', 'info');
+            return;
+        }
         if (id === 'photo') { state.photo.hasPhoto = false; document.getElementById('btnRemovePhoto').classList.add('hidden'); }
         else if (id === 'logo') { state.logo.visible = false; document.getElementById('toggleLogo').checked = false; }
-        else if (id.startsWith('text-') && state.texts.length > 1) { state.texts = state.texts.filter(x => x.id !== id); state.activeTextId = state.texts[0].id; renderTextLayerPills(); }
+        else if (id.startsWith('text-')) {
+            state.texts = state.texts.filter(x => x.id !== id);
+            state.activeTextId = state.texts[0]?.id || null;
+            renderTextLayerPills();
+            syncTextEditorUI();
+        }
         else if (id.startsWith('center-')) state.centers = state.centers.filter(x => x.id !== id);
         else if (id.startsWith('sticker-')) state.stickers = state.stickers.filter(x => x.id !== id);
-        state.selectedId = null; saveHistory(); renderCard(); updateSelectedUI();
-    };
+        state.selectedId = null;
+        saveHistory();
+        renderCard();
+        renderMobileTabStrip();
+        updateSelectedUI();
+    }
+
+    document.getElementById('btnDeselect').onclick = () => { state.selectedId = null; updateSelectedUI(); renderCard(); };
+    document.getElementById('btnDeleteSel').onclick = deleteSelectedItem;
+    document.getElementById('btnTopDelete').onclick = deleteSelectedItem;
     document.getElementById('btnDuplicateSel').onclick = () => {
         const id = state.selectedId; if (!id) return;
         if (id.startsWith('text-')) {

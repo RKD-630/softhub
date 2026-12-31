@@ -43,13 +43,14 @@
                 </button>
 
                 <!-- Prominent "+" Create New Card Button -->
-                <button id="btnOpenNewCard" title="Create New Card" data-i18n-title="titleNewCard" class="glow-plus-btn shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-[18px] sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+                <button id="btnOpenNewCard" title="Create New Card" data-i18n-title="titleNewCard" class="glow-plus-btn shrink-0 whitespace-nowrap px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-[18px] sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
                     <span class="text-2xl sm:text-base leading-none font-black">＋</span>
-                    <span data-i18n="btnNewCard">New Card</span>
+                    <span data-i18n="btnNewCard" class="hidden sm:inline">New Card</span>
                 </button>
 
                 <button id="btnUndo" title="Undo (Ctrl+Z)" data-i18n-title="titleUndo" class="shrink-0 whitespace-nowrap px-3 sm:px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[18px] sm:text-xs font-bold text-slate-200 transition cursor-pointer">↶</button>
                 <button id="btnRedo" title="Redo (Ctrl+Y)" data-i18n-title="titleRedo" class="shrink-0 whitespace-nowrap px-3 sm:px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[18px] sm:text-xs font-bold text-slate-200 transition cursor-pointer">↷</button>
+                <button id="btnTopDelete" title="Delete Selected" data-i18n-title="titleDelete" class="shrink-0 whitespace-nowrap px-3 sm:px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-red-500/25 border border-slate-700 text-[18px] sm:text-xs font-bold text-red-300 opacity-60 transition cursor-pointer">🗑️</button>
                 <button id="btnShare" class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[18px] sm:text-sm font-semibold text-sky-300 transition flex items-center gap-1 cursor-pointer">
                     <span>📤</span><span data-i18n="btnShare" class="hidden sm:inline">Share</span>
                 </button>
