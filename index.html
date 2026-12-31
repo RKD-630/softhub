@@ -22,11 +22,11 @@
     <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
         <div class="max-w-[1540px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-purple-700 flex items-center justify-center shadow-lg shadow-amber-500/20 text-lg sm:text-xl">
+                <div class="w-12 h-12 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-purple-700 flex items-center justify-center shadow-lg shadow-amber-500/20 text-[27px] sm:text-xl">
                     🪔
                 </div>
                 <div>
-                    <h1 data-i18n="appTitle" class="text-sm sm:text-lg font-extrabold bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400 bg-clip-text text-transparent leading-tight">
+                    <h1 data-i18n="appTitle" class="text-[21px] sm:text-lg font-extrabold bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400 bg-clip-text text-transparent leading-tight">
                         बधाई कार्ड मेकर - अल्टीमेट प्रो
                     </h1>
                     <p data-i18n="appSubtitle" class="text-[11px] text-slate-400 hidden md:block">कस्टम साइज • Transparent BG • 10 फ्रेम • 10 कॉर्नर • 12 मध्य डिज़ाइन • 16 फ़ॉन्ट</p>
@@ -43,20 +43,20 @@
                 </button>
 
                 <!-- Prominent "+" Create New Card Button -->
-                <button id="btnOpenNewCard" title="Create New Card" data-i18n-title="titleNewCard" class="glow-plus-btn shrink-0 whitespace-nowrap px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
-                    <span class="text-base leading-none font-black">＋</span>
+                <button id="btnOpenNewCard" title="Create New Card" data-i18n-title="titleNewCard" class="glow-plus-btn shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-[18px] sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <span class="text-2xl sm:text-base leading-none font-black">＋</span>
                     <span data-i18n="btnNewCard">New Card</span>
                 </button>
 
-                <button id="btnUndo" title="Undo (Ctrl+Z)" data-i18n-title="titleUndo" class="shrink-0 whitespace-nowrap px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer">↶</button>
-                <button id="btnRedo" title="Redo (Ctrl+Y)" data-i18n-title="titleRedo" class="shrink-0 whitespace-nowrap px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer">↷</button>
-                <button id="btnShare" class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-sky-300 transition flex items-center gap-1 cursor-pointer">
+                <button id="btnUndo" title="Undo (Ctrl+Z)" data-i18n-title="titleUndo" class="shrink-0 whitespace-nowrap px-3 sm:px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[18px] sm:text-xs font-bold text-slate-200 transition cursor-pointer">↶</button>
+                <button id="btnRedo" title="Redo (Ctrl+Y)" data-i18n-title="titleRedo" class="shrink-0 whitespace-nowrap px-3 sm:px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[18px] sm:text-xs font-bold text-slate-200 transition cursor-pointer">↷</button>
+                <button id="btnShare" class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[18px] sm:text-sm font-semibold text-sky-300 transition flex items-center gap-1 cursor-pointer">
                     <span>📤</span><span data-i18n="btnShare" class="hidden sm:inline">शेयर</span>
                 </button>
-                <button id="btnFullscreen" title="Full Screen (2 Clicks)" data-i18n-title="titleFullscreen" class="shrink-0 whitespace-nowrap px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1 cursor-pointer">
+                <button id="btnFullscreen" title="Full Screen" data-i18n-title="titleFullscreen" class="shrink-0 whitespace-nowrap px-3 sm:px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[18px] sm:text-xs font-bold text-slate-200 transition flex items-center gap-1 cursor-pointer">
                     <span id="fsIcon">⛶</span><span id="fsLabel" data-i18n="btnFullscreen" class="hidden sm:inline">Full Screen</span>
                 </button>
-                <button id="btnDownload" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-orange-500/25 transition flex items-center gap-1.5 cursor-pointer">
+                <button id="btnDownload" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-[18px] sm:text-sm shadow-lg shadow-orange-500/25 transition flex items-center gap-1.5 cursor-pointer">
                     <span>⬇️</span><span data-i18n="btnDownload">HD PNG</span>
                 </button>
             </div>
@@ -72,20 +72,20 @@
                 <!-- Canvas Header: Size/BG Badge & Quick Layer Controls -->
                 <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2 px-1">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button id="btnSizeBadge" title="Change size or background" data-i18n-title="titleSizeBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer flex items-center gap-1">
+                        <button id="btnSizeBadge" title="Change size or background" data-i18n-title="titleSizeBadge" class="text-[16px] sm:text-[11px] font-bold px-3 sm:px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer flex items-center gap-1">
                             <span>📐</span>
                             <span id="canvasMetaBadge">1080 × 1080 | Gradient BG</span>
                         </button>
-                        <span id="selectedBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                        <span id="selectedBadge" class="text-[16px] sm:text-[11px] font-bold px-3 sm:px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                             No item selected
                         </span>
                     </div>
-                    <div id="layerQuickBar" class="hidden flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
-                        <button id="btnBringFwd" title="Bring Forward" data-i18n-title="titleFwd" data-i18n="btnFwd" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 font-semibold">⬆️ Up</button>
-                        <button id="btnSendBack" title="Send Backward" data-i18n-title="titleBack" data-i18n="btnBack" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 font-semibold">⬇️ Down</button>
-                        <button id="btnDuplicateSel" title="Duplicate" data-i18n-title="titleCopy" data-i18n="btnCopy" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-sky-300 font-semibold">📋 Copy</button>
-                        <button id="btnDeleteSel" title="Delete" data-i18n-title="titleDelete" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-[11px] text-red-300 font-semibold">🗑️</button>
-                        <button id="btnDeselect" title="Deselect" data-i18n-title="titleDeselect" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-400">✕</button>
+                    <div id="layerQuickBar" class="hidden flex flex-nowrap items-center gap-1.5 sm:gap-1 overflow-x-auto no-scrollbar max-w-full">
+                        <button id="btnBringFwd" title="Bring Forward" data-i18n-title="titleFwd" data-i18n="btnFwd" class="shrink-0 whitespace-nowrap px-2.5 sm:px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[16px] sm:text-[11px] text-slate-200 font-semibold">⬆️ Up</button>
+                        <button id="btnSendBack" title="Send Backward" data-i18n-title="titleBack" data-i18n="btnBack" class="shrink-0 whitespace-nowrap px-2.5 sm:px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[16px] sm:text-[11px] text-slate-200 font-semibold">⬇️ Down</button>
+                        <button id="btnDuplicateSel" title="Duplicate" data-i18n-title="titleCopy" data-i18n="btnCopy" class="shrink-0 whitespace-nowrap px-2.5 sm:px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[16px] sm:text-[11px] text-sky-300 font-semibold">📋 Copy</button>
+                        <button id="btnDeleteSel" title="Delete" data-i18n-title="titleDelete" class="shrink-0 whitespace-nowrap px-2.5 sm:px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-[16px] sm:text-[11px] text-red-300 font-semibold">🗑️</button>
+                        <button id="btnDeselect" title="Deselect" data-i18n-title="titleDeselect" class="shrink-0 whitespace-nowrap px-2.5 sm:px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[16px] sm:text-[11px] text-slate-400">✕</button>
                     </div>
                 </div>
 
@@ -96,7 +96,7 @@
                     </div>
                 </div>
 
-                <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
+                <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[16px] sm:text-[11px] text-slate-400 px-1">
                     <span data-i18n="canvasHint">💡 किसी भी टेक्स्ट, मध्य डिज़ाइन, फोटो या लोगो पर क्लिक कर खींचें (Drag) व पीले कोने से छोटा-बड़ा करें।</span>
                 </div>
             </div>
@@ -112,26 +112,26 @@
 
             <!-- 7 Tabs -->
             <div class="order-2 lg:order-1 flex flex-nowrap overflow-x-auto touch-pan-x no-scrollbar sm:grid sm:grid-cols-7 bg-slate-950/90 border-b border-slate-800 p-1.5 sm:p-1 gap-1.5 sm:gap-0.5 lg:sticky lg:top-0 z-10">
-                <button data-tab="tab-theme" class="tab-btn shrink-0 whitespace-nowrap py-2 px-3 sm:px-0.5 rounded-xl text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-0.5 bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                    <span class="text-sm">🎨</span><span data-i18n="tabTheme">थीम/BG</span>
+                <button data-tab="tab-theme" class="tab-btn shrink-0 whitespace-nowrap py-2.5 px-4 sm:py-2 sm:px-0.5 rounded-xl text-[16px] sm:text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5 bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span class="text-[21px] sm:text-sm">🎨</span><span data-i18n="tabTheme">थीम/BG</span>
                 </button>
-                <button data-tab="tab-frames" class="tab-btn shrink-0 whitespace-nowrap py-2 px-3 sm:px-0.5 rounded-xl text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-                    <span class="text-sm">🖼️</span><span data-i18n="tabFrames">फ्रेम</span>
+                <button data-tab="tab-frames" class="tab-btn shrink-0 whitespace-nowrap py-2.5 px-4 sm:py-2 sm:px-0.5 rounded-xl text-[16px] sm:text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
+                    <span class="text-[21px] sm:text-sm">🖼️</span><span data-i18n="tabFrames">फ्रेम</span>
                 </button>
-                <button data-tab="tab-corners" class="tab-btn shrink-0 whitespace-nowrap py-2 px-3 sm:px-0.5 rounded-xl text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-                    <span class="text-sm">💠</span><span data-i18n="tabCorners">कॉर्नर</span>
+                <button data-tab="tab-corners" class="tab-btn shrink-0 whitespace-nowrap py-2.5 px-4 sm:py-2 sm:px-0.5 rounded-xl text-[16px] sm:text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
+                    <span class="text-[21px] sm:text-sm">💠</span><span data-i18n="tabCorners">कॉर्नर</span>
                 </button>
-                <button data-tab="tab-center" class="tab-btn shrink-0 whitespace-nowrap py-2 px-3 sm:px-0.5 rounded-xl text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-                    <span class="text-sm">✨</span><span data-i18n="tabCenter">मध्य</span>
+                <button data-tab="tab-center" class="tab-btn shrink-0 whitespace-nowrap py-2.5 px-4 sm:py-2 sm:px-0.5 rounded-xl text-[16px] sm:text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
+                    <span class="text-[21px] sm:text-sm">✨</span><span data-i18n="tabCenter">मध्य</span>
                 </button>
-                <button data-tab="tab-fonts" class="tab-btn shrink-0 whitespace-nowrap py-2 px-3 sm:px-0.5 rounded-xl text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-                    <span class="text-sm">✍️</span><span data-i18n="tabFonts">फ़ॉन्ट</span>
+                <button data-tab="tab-fonts" class="tab-btn shrink-0 whitespace-nowrap py-2.5 px-4 sm:py-2 sm:px-0.5 rounded-xl text-[16px] sm:text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
+                    <span class="text-[21px] sm:text-sm">✍️</span><span data-i18n="tabFonts">फ़ॉन्ट</span>
                 </button>
-                <button data-tab="tab-photo" class="tab-btn shrink-0 whitespace-nowrap py-2 px-3 sm:px-0.5 rounded-xl text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-                    <span class="text-sm">📸</span><span data-i18n="tabPhoto">फोटो</span>
+                <button data-tab="tab-photo" class="tab-btn shrink-0 whitespace-nowrap py-2.5 px-4 sm:py-2 sm:px-0.5 rounded-xl text-[16px] sm:text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
+                    <span class="text-[21px] sm:text-sm">📸</span><span data-i18n="tabPhoto">फोटो</span>
                 </button>
-                <button data-tab="tab-footer" class="tab-btn shrink-0 whitespace-nowrap py-2 px-3 sm:px-0.5 rounded-xl text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-                    <span class="text-sm">🏷️</span><span data-i18n="tabFooter">फुटर</span>
+                <button data-tab="tab-footer" class="tab-btn shrink-0 whitespace-nowrap py-2.5 px-4 sm:py-2 sm:px-0.5 rounded-xl text-[16px] sm:text-[11px] font-bold transition flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
+                    <span class="text-[21px] sm:text-sm">🏷️</span><span data-i18n="tabFooter">फुटर</span>
                 </button>
             </div>
 

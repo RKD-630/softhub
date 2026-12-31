@@ -70,7 +70,8 @@
             lblVcShowLogo: 'लोगो दिखाएं',
             btnUploadFrame: '🖼️ ब्राउज़ / नया फ्रेम अपलोड करें',
             btnUploadCorner: '💠 ब्राउज़ / नया कॉर्नर अपलोड करें',
-            btnFullscreen: 'फुल स्क्रीन', btnExitFullscreen: 'बाहर निकलें', titleFullscreen: 'फुल स्क्रीन (2 क्लिक)'
+            btnFullscreen: 'फुल स्क्रीन', btnExitFullscreen: 'बाहर निकलें', titleFullscreen: 'फुल स्क्रीन',
+            firstUseWelcome: '👋 स्वागत है! एडिट करने के लिए किसी भी टेक्स्ट पर टैप करें, ऑप्शन बाएं/दाएं स्क्रॉल करें और फुल स्क्रीन के लिए कार्ड पर 2 बार क्लिक करें।'
         },
         en: {
             appTitle: 'Greeting Card Maker - Ultimate Pro',
@@ -132,7 +133,8 @@
             lblVcShowLogo: 'Show Logo',
             btnUploadFrame: '🖼️ Browse / Upload Frame (PNG)',
             btnUploadCorner: '💠 Browse / Upload Corner (PNG)',
-            btnFullscreen: 'Full Screen', btnExitFullscreen: 'Exit Full', titleFullscreen: 'Full Screen (2 Clicks)'
+            btnFullscreen: 'Full Screen', btnExitFullscreen: 'Exit Full', titleFullscreen: 'Full Screen',
+            firstUseWelcome: '👋 Welcome! Tap any text to edit, drag options left/right, and double-click the card for Full Screen.'
         }
     };
 
@@ -467,7 +469,7 @@
         updateSelectedUI();
     }
 
-    function showToast(msg, type = 'info') {
+    function showToast(msg, type = 'info', duration = 2800) {
         const box = document.getElementById('toastContainer');
         const el = document.createElement('div');
         const cls = {
@@ -475,10 +477,10 @@
             success: 'bg-emerald-950 border-emerald-500/50 text-emerald-200',
             error: 'bg-red-950 border-red-500/50 text-red-200'
         };
-        el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-xl text-xs font-semibold transition-all duration-300 ${cls[type] || cls.info}`;
+        el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-xl text-[18px] sm:text-xs font-semibold transition-all duration-300 ${cls[type] || cls.info}`;
         el.textContent = msg;
         box.appendChild(el);
-        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, duration);
     }
 
     function cloneCanvas(src) {
@@ -1356,19 +1358,41 @@
         renderCard();
     }
 
-    mainCanvas.addEventListener('mousedown', onDown);
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', () => {
-        if (dragMode === 'move' && !didDrag && state.selectedId && state.selectedId.startsWith('text-')) {
-            const txtEl = document.getElementById('txtContent');
-            if (txtEl && txtEl.focus) txtEl.focus();
+    let lastCanvasTapTime = 0, lastCanvasTapPt = null, lastCanvasFsAt = 0;
+    function handleCanvasRelease(e, fromTouch) {
+        if (dragMode === 'move' && !didDrag) {
+            if (!fromTouch && state.selectedId && state.selectedId.startsWith('text-')) {
+                const txtEl = document.getElementById('txtContent');
+                if (txtEl && txtEl.focus) txtEl.focus();
+            }
+            if (e && (e.target === mainCanvas || fromTouch)) {
+                const now = Date.now();
+                if (now - lastCanvasTapTime <= 400 && now - lastCanvasFsAt > 500) {
+                    lastCanvasTapTime = 0;
+                    lastCanvasFsAt = now;
+                    toggleFullscreen();
+                } else {
+                    lastCanvasTapTime = now;
+                }
+            }
         }
         if (dragMode) saveHistory();
         dragMode = null;
-    });
+    }
+
+    mainCanvas.addEventListener('mousedown', onDown);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', e => handleCanvasRelease(e, false));
     mainCanvas.addEventListener('touchstart', onDown, { passive: false });
     window.addEventListener('touchmove', onMove, { passive: false });
-    window.addEventListener('touchend', () => { if (dragMode) saveHistory(); dragMode = null; });
+    window.addEventListener('touchend', e => handleCanvasRelease(e, true));
+    mainCanvas.addEventListener('dblclick', () => {
+        const now = Date.now();
+        if (now - lastCanvasFsAt > 500) {
+            lastCanvasFsAt = now;
+            toggleFullscreen();
+        }
+    });
 
     // Keyboard Undo / Redo
     window.addEventListener('keydown', e => {
@@ -1914,7 +1938,7 @@
             const activeCls = accent === 'emerald'
                 ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
                 : 'bg-amber-500/20 border-amber-400 text-amber-200';
-            b.className = `shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer ${active ? activeCls : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500'}`;
+            b.className = `shrink-0 whitespace-nowrap px-3.5 py-2 sm:px-3 sm:py-1.5 rounded-xl border text-[18px] sm:text-xs font-bold transition cursor-pointer ${active ? activeCls : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500'}`;
             if (fontFamily) b.style.fontFamily = `'${fontFamily}', sans-serif`;
             b.textContent = label;
             b.onclick = () => { if (onClick) onClick(); };
@@ -1923,10 +1947,10 @@
 
         const addColorChip = (label, value, onInput) => {
             const w = document.createElement('label');
-            w.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-xl border border-slate-700 bg-slate-900 text-xs font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer';
+            w.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-xl border border-slate-700 bg-slate-900 text-[18px] sm:text-xs font-bold text-slate-200 flex items-center gap-2 sm:gap-1.5 cursor-pointer';
             const inp = document.createElement('input');
             inp.type = 'color'; inp.value = value || '#ffffff';
-            inp.className = 'w-5 h-5 rounded cursor-pointer bg-transparent';
+            inp.className = 'w-7 h-7 sm:w-5 sm:h-5 rounded cursor-pointer bg-transparent';
             inp.oninput = e => onInput(e.target.value);
             const sp = document.createElement('span');
             sp.textContent = label;
@@ -1936,12 +1960,12 @@
 
         const addRangeChip = (label, min, max, value, onInput) => {
             const w = document.createElement('div');
-            w.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-xl border border-slate-700 bg-slate-900 text-[11px] font-bold text-slate-200 flex items-center gap-1.5';
+            w.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-xl border border-slate-700 bg-slate-900 text-[16px] sm:text-[11px] font-bold text-slate-200 flex items-center gap-2 sm:gap-1.5';
             const sp = document.createElement('span');
             sp.textContent = label;
             const inp = document.createElement('input');
             inp.type = 'range'; inp.min = String(min); inp.max = String(max); inp.value = String(value);
-            inp.className = 'w-20 accent-amber-500';
+            inp.className = 'w-24 sm:w-20 accent-amber-500';
             inp.oninput = e => onInput(parseInt(e.target.value, 10));
             w.appendChild(sp); w.appendChild(inp);
             strip.appendChild(w);
@@ -1972,7 +1996,7 @@
                     inp.type = 'text';
                     inp.value = state.visiting[key] || '';
                     inp.placeholder = ph;
-                    inp.className = 'shrink-0 w-40 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-emerald-400 focus:outline-none';
+                    inp.className = 'shrink-0 w-44 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[18px] sm:text-xs text-white focus:border-emerald-400 focus:outline-none';
                     inp.oninput = e => {
                         state.visiting[key] = e.target.value;
                         const desk = document.getElementById(srcId);
@@ -2156,7 +2180,7 @@
                 ta.rows = 1;
                 ta.value = curT.text;
                 ta.placeholder = dict.phTxtContent;
-                ta.className = 'w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none resize-none';
+                ta.className = 'w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-[18px] sm:text-xs text-white focus:border-amber-500 focus:outline-none resize-none';
                 ta.oninput = e => {
                     const t = getTxt();
                     if (t) {
@@ -2260,7 +2284,7 @@
                     inp.type = 'text';
                     inp.value = state.footer[key] || '';
                     inp.placeholder = ph;
-                    inp.className = 'shrink-0 w-40 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none';
+                    inp.className = 'shrink-0 w-44 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[18px] sm:text-xs text-white focus:border-amber-400 focus:outline-none';
                     inp.oninput = e => {
                         state.footer[key] = e.target.value;
                         const desk = document.getElementById(srcId);
@@ -2628,9 +2652,7 @@
         }, 'image/png');
     };
 
-    // Full Screen (enters Full Screen after 2 clicks)
-    let fsClickCount = 0;
-    let fsResetTimer = null;
+    // Full Screen (1-click button + 2-click/double-tap on canvas)
     function updateFullscreenUI() {
         const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
         const btn = document.getElementById('btnFullscreen');
@@ -2640,26 +2662,19 @@
         const dict = I18N[state.lang];
         if (isFs) {
             btn.classList.add('border-emerald-400', 'text-emerald-300', 'bg-emerald-500/15');
-            btn.classList.remove('border-amber-400', 'text-amber-300', 'border-slate-700', 'text-slate-200');
+            btn.classList.remove('border-slate-700', 'text-slate-200');
             if (icon) icon.textContent = '🗗';
             if (lbl) lbl.textContent = dict.btnExitFullscreen;
-        } else if (fsClickCount === 1) {
-            btn.classList.add('border-amber-400', 'text-amber-300');
-            btn.classList.remove('border-emerald-400', 'text-emerald-300', 'bg-emerald-500/15', 'border-slate-700', 'text-slate-200');
-            if (icon) icon.textContent = '⛶ 1/2';
-            if (lbl) lbl.textContent = dict.btnFullscreen;
         } else {
             btn.classList.add('border-slate-700', 'text-slate-200');
-            btn.classList.remove('border-amber-400', 'text-amber-300', 'border-emerald-400', 'text-emerald-300', 'bg-emerald-500/15');
+            btn.classList.remove('border-emerald-400', 'text-emerald-300', 'bg-emerald-500/15');
             if (icon) icon.textContent = '⛶';
             if (lbl) lbl.textContent = dict.btnFullscreen;
         }
     }
-    document.getElementById('btnFullscreen').onclick = async () => {
+    async function toggleFullscreen() {
         const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
         if (isFs) {
-            fsClickCount = 0;
-            clearTimeout(fsResetTimer);
             const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
             if (exitFn) {
                 try { await exitFn.call(document); } catch (e) {}
@@ -2667,15 +2682,6 @@
             updateFullscreenUI();
             return;
         }
-        fsClickCount += 1;
-        clearTimeout(fsResetTimer);
-        if (fsClickCount < 2) {
-            updateFullscreenUI();
-            showToast(state.lang === 'en' ? 'Tap Full Screen once more (2/2) to enter full screen' : 'फुल स्क्रीन के लिए एक बार और क्लिक करें (2/2)', 'info');
-            fsResetTimer = setTimeout(() => { fsClickCount = 0; updateFullscreenUI(); }, 2500);
-            return;
-        }
-        fsClickCount = 0;
         const root = document.documentElement;
         const reqFn = root.requestFullscreen || root.webkitRequestFullscreen;
         if (reqFn) {
@@ -2684,9 +2690,19 @@
             }
         }
         updateFullscreenUI();
-    };
+    }
+    document.getElementById('btnFullscreen').onclick = () => toggleFullscreen();
     document.addEventListener('fullscreenchange', updateFullscreenUI);
     document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
+    function showFirstTimeNotification() {
+        try {
+            if (typeof localStorage !== 'undefined' && !localStorage.getItem('badhai_first_visit_done')) {
+                localStorage.setItem('badhai_first_visit_done', '1');
+                showToast(I18N[state.lang].firstUseWelcome, 'info', 5500);
+            }
+        } catch (e) {}
+    }
 
     // Init
     window.onload = () => {
@@ -2702,4 +2718,5 @@
         saveHistory();
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => renderCard());
         else renderCard();
+        showFirstTimeNotification();
     };
