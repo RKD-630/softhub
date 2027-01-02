@@ -168,10 +168,60 @@
     ];
 
     const THEMES = [
-        { id: 'diwali', name: 'दीपावली रॉयल', nameEn: 'Royal Diwali', sub: 'पर्पल, गोल्डन आर्च व दीये', subEn: 'Purple, Gold Arch & Diyas', icon: '🪔', bg: 'from-purple-950 via-fuchsia-950 to-slate-950', c1: '#3b0764', c2: '#0c0218', frame: 'double_gold', corner: 'mandala', centers: ['diwali_arch', 'three_diyas'] },
-        { id: 'birthday', name: 'जन्मदिन बधाई', nameEn: 'Happy Birthday', sub: 'रॉयल ब्लू, केक व सितारे', subEn: 'Royal Blue, Cake & Stars', icon: '🎂', bg: 'from-blue-950 via-indigo-950 to-slate-950', c1: '#1e3a8a', c2: '#020617', frame: 'art_deco', corner: 'stars', centers: ['birthday_cake'] },
-        { id: 'holi', name: 'होली शुभकामनाएं', nameEn: 'Happy Holi', sub: 'रंगीन गुलाल व उत्सव', subEn: 'Colorful Gulal & Festivity', icon: '🎨', bg: 'from-pink-950 via-purple-900 to-indigo-950', c1: '#831843', c2: '#1e052b', frame: 'rangoli', corner: 'marigold', centers: ['holi_gulal'] },
-        { id: 'member', name: 'सदस्य सम्मान', nameEn: 'Member Honor', sub: 'भगवा, मैरून व ट्रॉफी', subEn: 'Saffron, Maroon & Trophy', icon: '🙏', bg: 'from-orange-950 via-red-950 to-slate-950', c1: '#7c2d12', c2: '#1a0705', frame: 'mughal_arch', corner: 'paisley', centers: ['award_trophy'] },
+        {
+            id: 'diwali', name: 'दीपावली रॉयल', nameEn: 'Royal Diwali', sub: 'पर्पल, गोल्डन आर्च व दीये', subEn: 'Purple, Gold Arch & Diyas', icon: '🪔', bg: 'from-purple-950 via-fuchsia-950 to-slate-950', c1: '#3b0764', c2: '#0c0218', frame: 'double_gold', corner: 'mandala', centers: ['diwali_arch', 'three_diyas'],
+            textsEn: [
+                { id: 'text-0', label: 'ऊपरी शीर्षक', labelEn: 'Top Title', text: 'Wishing You All a Very', x: 540, y: 190, size: 40, font: 'Cinzel', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 12, bold: true, italic: false, align: 'center' },
+                { id: 'text-1', label: 'मुख्य शीर्षक', labelEn: 'Main Title', text: 'Happy Diwali', x: 540, y: 290, size: 102, font: 'Playfair Display', color: '#facc15', goldGrad: true, strokeColor: '#7c2d12', strokeWidth: 3, shadow: 22, bold: true, italic: false, align: 'center' },
+                { id: 'text-2', label: 'उप-शीर्षक', labelEn: 'Subtitle', text: 'Festival of Lights & Prosperity', x: 540, y: 378, size: 34, font: 'Montserrat', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-3', label: 'संदेश', labelEn: 'Quote', text: 'May the glow of diyas brighten your home\nwith peace, joy, and endless success.', x: 540, y: 482, size: 30, font: 'Mukta', color: '#f8fafc', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' }
+            ]
+        },
+        {
+            id: 'birthday', name: 'जन्मदिन बधाई', nameEn: 'Happy Birthday', sub: 'रॉयल ब्लू, केक व सितारे', subEn: 'Royal Blue, Cake & Stars', icon: '🎂', bg: 'from-blue-950 via-indigo-950 to-slate-950', c1: '#1e3a8a', c2: '#020617', frame: 'art_deco', corner: 'stars', centers: ['birthday_cake'],
+            texts: [
+                { id: 'text-0', label: 'ऊपरी शीर्षक', labelEn: 'Top Title', text: 'आपको जन्मदिन की', x: 540, y: 155, size: 42, font: 'Noto Sans Devanagari', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-1', label: 'मुख्य शीर्षक', labelEn: 'Main Title', text: 'हार्दिक बधाई', x: 540, y: 250, size: 104, font: 'Rozha One', color: '#facc15', goldGrad: true, strokeColor: '#1e1b4b', strokeWidth: 3, shadow: 20, bold: true, italic: false, align: 'center' },
+                { id: 'text-2', label: 'उप-शीर्षक', labelEn: 'Subtitle', text: 'सदा स्वस्थ, प्रसन्न और यशस्वी रहें', x: 540, y: 342, size: 36, font: 'Yatra One', color: '#bae6fd', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-3', label: 'अनमोल वचन', labelEn: 'Quote', text: '“खुशियों से भरा हो आपका हर दिन,\nसफलता चूमे आपके कदम हर पल।”', x: 540, y: 448, size: 33, font: 'Mukta', color: '#f8fafc', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' }
+            ],
+            textsEn: [
+                { id: 'text-0', label: 'ऊपरी शीर्षक', labelEn: 'Top Title', text: 'Wishing You a Very', x: 540, y: 155, size: 40, font: 'Cinzel', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-1', label: 'मुख्य शीर्षक', labelEn: 'Main Title', text: 'Happy Birthday', x: 540, y: 250, size: 96, font: 'Playfair Display', color: '#facc15', goldGrad: true, strokeColor: '#1e1b4b', strokeWidth: 3, shadow: 20, bold: true, italic: false, align: 'center' },
+                { id: 'text-2', label: 'उप-शीर्षक', labelEn: 'Subtitle', text: 'Health, Joy & Endless Smiles', x: 540, y: 342, size: 34, font: 'Montserrat', color: '#bae6fd', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-3', label: 'अनमोल वचन', labelEn: 'Quote', text: '“Count your life by smiles, not tears.\nMay every dream you wish for come true!”', x: 540, y: 448, size: 31, font: 'Mukta', color: '#f8fafc', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' }
+            ]
+        },
+        {
+            id: 'holi', name: 'होली शुभकामनाएं', nameEn: 'Happy Holi', sub: 'रंगीन गुलाल व उत्सव', subEn: 'Colorful Gulal & Festivity', icon: '🎨', bg: 'from-pink-950 via-purple-900 to-indigo-950', c1: '#831843', c2: '#1e052b', frame: 'rangoli', corner: 'marigold', centers: ['holi_gulal'],
+            texts: [
+                { id: 'text-0', label: 'ऊपरी शीर्षक', labelEn: 'Top Title', text: 'रंगों के पावन पर्व', x: 540, y: 155, size: 42, font: 'Noto Sans Devanagari', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-1', label: 'मुख्य शीर्षक', labelEn: 'Main Title', text: 'शुभ होली', x: 540, y: 250, size: 112, font: 'Rozha One', color: '#facc15', goldGrad: true, strokeColor: '#500724', strokeWidth: 3, shadow: 20, bold: true, italic: false, align: 'center' },
+                { id: 'text-2', label: 'उप-शीर्षक', labelEn: 'Subtitle', text: 'की हार्दिक शुभकामनाएं', x: 540, y: 342, size: 38, font: 'Yatra One', color: '#fbcfe8', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-3', label: 'अनमोल वचन', labelEn: 'Quote', text: '“प्रेम, सद्भाव और खुशियों के रंगों से\nसदा महकता रहे आपका जीवन हर दिन।”', x: 540, y: 448, size: 33, font: 'Mukta', color: '#f8fafc', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' }
+            ],
+            textsEn: [
+                { id: 'text-0', label: 'ऊपरी शीर्षक', labelEn: 'Top Title', text: 'Wishing You a Colorful', x: 540, y: 155, size: 40, font: 'Cinzel', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-1', label: 'मुख्य शीर्षक', labelEn: 'Main Title', text: 'Happy Holi', x: 540, y: 250, size: 108, font: 'Playfair Display', color: '#facc15', goldGrad: true, strokeColor: '#500724', strokeWidth: 3, shadow: 20, bold: true, italic: false, align: 'center' },
+                { id: 'text-2', label: 'उप-शीर्षक', labelEn: 'Subtitle', text: 'Festival of Colors, Love & Joy', x: 540, y: 342, size: 34, font: 'Montserrat', color: '#fbcfe8', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-3', label: 'अनमोल वचन', labelEn: 'Quote', text: '“May the vibrant colors of Holi fill your\nlife with peace, harmony, and bright smiles.”', x: 540, y: 448, size: 31, font: 'Mukta', color: '#f8fafc', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' }
+            ]
+        },
+        {
+            id: 'member', name: 'सदस्य सम्मान', nameEn: 'Member Honor', sub: 'भगवा, मैरून व ट्रॉफी', subEn: 'Saffron, Maroon & Trophy', icon: '🙏', bg: 'from-orange-950 via-red-950 to-slate-950', c1: '#7c2d12', c2: '#1a0705', frame: 'mughal_arch', corner: 'paisley', centers: ['award_trophy'],
+            texts: [
+                { id: 'text-0', label: 'ऊपरी शीर्षक', labelEn: 'Top Title', text: 'समर्पित सेवा एवं योगदान हेतु', x: 540, y: 155, size: 38, font: 'Noto Sans Devanagari', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-1', label: 'मुख्य शीर्षक', labelEn: 'Main Title', text: 'हार्दिक सम्मान', x: 540, y: 250, size: 100, font: 'Rozha One', color: '#facc15', goldGrad: true, strokeColor: '#450a0a', strokeWidth: 3, shadow: 20, bold: true, italic: false, align: 'center' },
+                { id: 'text-2', label: 'उप-शीर्षक', labelEn: 'Subtitle', text: 'एवं कोटि-कोटि अभिनंदन', x: 540, y: 342, size: 38, font: 'Yatra One', color: '#fed7aa', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-3', label: 'अनमोल वचन', labelEn: 'Quote', text: '“सच्ची निष्ठा और निस्वार्थ सेवा ही\nसफल नेतृत्व और सम्मान की असली पहचान है।”', x: 540, y: 448, size: 32, font: 'Mukta', color: '#f8fafc', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' }
+            ],
+            textsEn: [
+                { id: 'text-0', label: 'ऊपरी शीर्षक', labelEn: 'Top Title', text: 'In Appreciation of Dedication', x: 540, y: 155, size: 38, font: 'Cinzel', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-1', label: 'मुख्य शीर्षक', labelEn: 'Main Title', text: 'Heartfelt Honor', x: 540, y: 250, size: 92, font: 'Playfair Display', color: '#facc15', goldGrad: true, strokeColor: '#450a0a', strokeWidth: 3, shadow: 20, bold: true, italic: false, align: 'center' },
+                { id: 'text-2', label: 'उप-शीर्षक', labelEn: 'Subtitle', text: 'Gratitude & Warmest Salute', x: 540, y: 342, size: 34, font: 'Montserrat', color: '#fed7aa', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' },
+                { id: 'text-3', label: 'अनमोल वचन', labelEn: 'Quote', text: '“True leadership and selfless service inspire\neveryone around us to achieve greatness.”', x: 540, y: 448, size: 30, font: 'Mukta', color: '#f8fafc', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' }
+            ]
+        },
         {
             id: 'birthday_thanks', name: 'हार्दिक आभार', nameEn: 'Birthday Gratitude',
             sub: 'सुनहरा केक, गुब्बारे व धन्यवाद', subEn: 'Gold Cake, Balloons & Thanks',
@@ -789,14 +839,24 @@
         });
     }
 
+    function applyTextCase(str, mode) {
+        if (mode === 'upper') return str.toUpperCase();
+        if (mode === 'lower') return str.toLowerCase();
+        if (mode === 'title') return str.replace(/\b\w/g, ch => ch.toUpperCase());
+        return str;
+    }
+
     function drawTexts() {
         state.texts.forEach(t => {
             ctx.save();
-            ctx.textAlign = t.align || 'center'; ctx.textBaseline = 'middle';
+            const align = t.align || 'center';
+            ctx.textAlign = align; ctx.textBaseline = 'middle';
             ctx.font = `${t.italic ? 'italic' : 'normal'} ${t.bold ? '800' : '400'} ${t.size}px "${t.font}", "Noto Sans Devanagari", sans-serif`;
+            if (t.letterSpacing && 'letterSpacing' in ctx) ctx.letterSpacing = `${t.letterSpacing}px`;
             ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = t.shadow;
 
-            const lines = t.text.split('\n'), lineH = t.size * 1.26, totalH = lines.length * lineH;
+            const displayStr = applyTextCase(t.text, t.textCase);
+            const lines = displayStr.split('\n'), lineH = t.size * 1.26, totalH = lines.length * lineH;
             let maxW = 70;
             lines.forEach((line, i) => {
                 const ly = t.y - totalH / 2 + lineH * (i + 0.5);
@@ -808,9 +868,25 @@
                     ctx.fillStyle = gg;
                 } else ctx.fillStyle = t.color;
                 ctx.fillText(line, t.x, ly);
+
+                if ((t.underline || t.strike) && mw > 0) {
+                    const lineStart = align === 'left' ? t.x : align === 'right' ? t.x - mw : t.x - mw / 2;
+                    ctx.save();
+                    ctx.strokeStyle = t.goldGrad ? '#fbbf24' : t.color;
+                    ctx.lineWidth = Math.max(2, t.size * 0.06);
+                    if (t.underline) {
+                        const uy = ly + t.size * 0.42;
+                        ctx.beginPath(); ctx.moveTo(lineStart, uy); ctx.lineTo(lineStart + mw, uy); ctx.stroke();
+                    }
+                    if (t.strike) {
+                        const sy = ly + t.size * 0.04;
+                        ctx.beginPath(); ctx.moveTo(lineStart, sy); ctx.lineTo(lineStart + mw, sy); ctx.stroke();
+                    }
+                    ctx.restore();
+                }
             });
             ctx.restore();
-            const bx = t.align === 'left' ? t.x - 14 : t.align === 'right' ? t.x - maxW - 14 : t.x - maxW / 2 - 14;
+            const bx = align === 'left' ? t.x - 14 : align === 'right' ? t.x - maxW - 14 : t.x - maxW / 2 - 14;
             const tLabel = state.lang === 'en' && t.labelEn ? t.labelEn : t.label;
             hitBoxes.push({ id: t.id, label: tLabel, x: bx, y: t.y - totalH / 2 - 8, w: maxW + 28, h: totalH + 16 });
         });
@@ -1336,8 +1412,13 @@
                 renderTextLayerPills();
                 syncTextEditorUI();
                 openTab('tab-fonts');
+                showTextFormatBar(true);
+            } else {
+                showTextFormatBar(false);
             }
             if (hit.id.startsWith('center-')) { state.activeCenterId = hit.id; syncCenterUI(); }
+        } else {
+            showTextFormatBar(false);
         }
         renderCard();
     }
@@ -1599,16 +1680,19 @@
                     document.getElementById('toggleFooter').checked = true;
                     state.logo = { ...state.logo, visible: true, x: 78, y: 1005, size: 94 };
                     document.getElementById('toggleLogo').checked = true;
-                    state.texts = DEFAULT_GREETING_TEXTS.map(t => ({ ...t }));
+                    const tplTexts = (isEn && th.textsEn) ? th.textsEn : (th.texts || DEFAULT_GREETING_TEXTS);
+                    state.texts = tplTexts.map(t => ({ ...t }));
                     state.activeTextId = 'text-1';
                 }
 
                 applyCanvasDimensions();
                 state.frame.type = th.frame;
                 state.corner.type = th.corner;
-                state.centers = (th.centers || []).map((cid, idx) => {
+                const cList = th.centers || [];
+                state.centers = cList.map((cid, idx) => {
                     const meta = CENTERPIECES.find(x => x.id === cid);
-                    return { id: `center-${idx}`, type: cid, label: meta.name, labelEn: meta.nameEn, x: Math.round(state.width / 2), y: Math.round(state.height * (idx === 0 ? 0.42 : 0.65)), scale: 1.0, color: '#f59e0b', opacity: 1.0, glow: 15 };
+                    const yRatio = cList.length === 1 ? 0.66 : (idx === 0 ? 0.42 : 0.65);
+                    return { id: `center-${idx}`, type: cid, label: meta.name, labelEn: meta.nameEn, x: Math.round(state.width / 2), y: Math.round(state.height * yRatio), scale: 1.0, color: '#f59e0b', opacity: 1.0, glow: 15 };
                 });
                 state.activeCenterId = state.centers[0]?.id || null;
                 buildVisualGrids(); syncBgSidebarUI(); syncVisitingUI(); renderTextLayerPills(); syncTextEditorUI(); syncCenterUI(); saveHistory(); renderCard(); updateSelectedUI();
@@ -1708,6 +1792,8 @@
                     t.font = fn.family;
                     document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('tpl-btn-active'));
                     btn.classList.add('tpl-btn-active');
+                    syncTextEditorUI();
+                    showTextFormatBar(true);
                     saveHistory(); renderCard();
                 }
             };
@@ -1897,6 +1983,56 @@
         document.getElementById('txtShadow').value = t.shadow; document.getElementById('valTxtShadow').textContent = t.shadow;
         document.getElementById('txtColor').value = t.color; document.getElementById('txtStrokeColor').value = t.strokeColor;
         document.getElementById('txtStrokeWidth').value = t.strokeWidth; document.getElementById('txtGoldGrad').checked = !!t.goldGrad;
+        syncTextFormatBar(t);
+    }
+
+    function showTextFormatBar(visible) {
+        const bar = document.getElementById('textFormatBar');
+        const hint = document.getElementById('canvasHintRow');
+        if (bar) bar.classList.toggle('hidden', !visible);
+        if (hint) hint.classList.toggle('hidden', !!visible);
+        if (visible) syncTextFormatBar();
+    }
+
+    function syncTextFormatBar(tArg) {
+        const t = tArg || getTxt();
+        if (!t) return;
+        const fSel = document.getElementById('fmtFontSelect');
+        if (fSel && !fSel.children.length) {
+            HINDI_FONTS.forEach(fn => {
+                const opt = document.createElement('option');
+                opt.value = fn.family;
+                opt.textContent = fn.family;
+                fSel.appendChild(opt);
+            });
+        }
+        if (fSel) fSel.value = t.font;
+        const cBar = document.getElementById('fmtColorBar');
+        const cInp = document.getElementById('fmtColorInput');
+        if (cBar) cBar.style.background = t.goldGrad ? '#f59e0b' : t.color;
+        if (cInp) cInp.value = t.color;
+        const sz = document.getElementById('fmtSizeVal');
+        if (sz) sz.textContent = `${t.size} pt`;
+
+        const markBtn = (id, on) => {
+            const b = document.getElementById(id);
+            if (!b) return;
+            b.classList.toggle('bg-amber-100', !!on);
+            b.classList.toggle('text-amber-800', !!on);
+            b.classList.toggle('ring-1', !!on);
+            b.classList.toggle('ring-amber-400', !!on);
+        };
+        markBtn('fmtBold', t.bold);
+        markBtn('fmtItalic', t.italic);
+        markBtn('fmtUnderline', t.underline);
+        markBtn('fmtStrike', t.strike);
+        markBtn('fmtCase', t.textCase && t.textCase !== 'none');
+        markBtn('fmtBullets', t.text.split('\n').every(l => !l.trim() || l.trim().startsWith('• ')));
+        markBtn('fmtStyle', t.goldGrad || t.strokeWidth > 0);
+        markBtn('fmtSpacing', (t.letterSpacing || 0) > 0);
+
+        const alBtn = document.getElementById('fmtAlign');
+        if (alBtn) alBtn.textContent = t.align === 'left' ? '⬅' : t.align === 'right' ? '➡' : '≡';
     }
 
     function syncCenterUI() {
@@ -2192,6 +2328,7 @@
                     if (t) {
                         t.text = e.target.value;
                         document.getElementById('txtContent').value = e.target.value;
+                        showTextFormatBar(true);
                         renderCard();
                     }
                 };
@@ -2201,7 +2338,7 @@
             state.texts.forEach(t => {
                 addChip(isEn && t.labelEn ? t.labelEn : t.label, {
                     active: t.id === state.activeTextId,
-                    onClick: () => { state.activeTextId = t.id; state.selectedId = t.id; renderTextLayerPills(); syncTextEditorUI(); updateSelectedUI(); renderCard(); renderMobileTabStrip(); }
+                    onClick: () => { state.activeTextId = t.id; state.selectedId = t.id; renderTextLayerPills(); syncTextEditorUI(); showTextFormatBar(true); updateSelectedUI(); renderCard(); renderMobileTabStrip(); }
                 });
             });
             if (curT) {
@@ -2396,7 +2533,7 @@
         updateSelectedUI();
     }
 
-    document.getElementById('btnDeselect').onclick = () => { state.selectedId = null; updateSelectedUI(); renderCard(); };
+    document.getElementById('btnDeselect').onclick = () => { state.selectedId = null; showTextFormatBar(false); updateSelectedUI(); renderCard(); };
     document.getElementById('btnDeleteSel').onclick = deleteSelectedItem;
     document.getElementById('btnTopDelete').onclick = deleteSelectedItem;
     document.getElementById('btnDuplicateSel').onclick = () => {
@@ -2508,23 +2645,95 @@
     document.getElementById('inputSticker').onchange = e => { const f = e.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const id = `sticker-${Date.now()}`; state.stickers.push({ id, img, x: Math.round(state.width / 2), y: Math.round(state.height / 2), scale: 1 }); state.selectedId = id; renderCard(); updateSelectedUI(); }; img.src = URL.createObjectURL(f); };
 
     const getTxt = () => state.texts.find(x => x.id === state.activeTextId);
-    document.getElementById('txtContent').oninput = e => { const t = getTxt(); if (t) { t.text = e.target.value; renderCard(); } };
-    document.getElementById('txtSize').oninput = e => { const t = getTxt(); if (t) { t.size = parseInt(e.target.value, 10); document.getElementById('valTxtSize').textContent = `${t.size}px`; renderCard(); } };
+    document.getElementById('txtContent').oninput = e => { const t = getTxt(); if (t) { t.text = e.target.value; showTextFormatBar(true); renderCard(); } };
+    document.getElementById('txtSize').oninput = e => { const t = getTxt(); if (t) { t.size = parseInt(e.target.value, 10); document.getElementById('valTxtSize').textContent = `${t.size}px`; syncTextFormatBar(t); renderCard(); } };
     document.getElementById('txtShadow').oninput = e => { const t = getTxt(); if (t) { t.shadow = parseInt(e.target.value, 10); document.getElementById('valTxtShadow').textContent = t.shadow; renderCard(); } };
-    document.getElementById('txtColor').oninput = e => { const t = getTxt(); if (t) { t.color = e.target.value; t.goldGrad = false; document.getElementById('txtGoldGrad').checked = false; renderCard(); } };
+    document.getElementById('txtColor').oninput = e => { const t = getTxt(); if (t) { t.color = e.target.value; t.goldGrad = false; document.getElementById('txtGoldGrad').checked = false; syncTextFormatBar(t); renderCard(); } };
     document.getElementById('txtStrokeColor').oninput = e => { const t = getTxt(); if (t) { t.strokeColor = e.target.value; renderCard(); } };
-    document.getElementById('txtStrokeWidth').oninput = e => { const t = getTxt(); if (t) { t.strokeWidth = parseInt(e.target.value, 10); renderCard(); } };
-    document.getElementById('txtGoldGrad').onchange = e => { const t = getTxt(); if (t) { t.goldGrad = e.target.checked; renderCard(); } };
-    document.getElementById('btnTxtBold').onclick = () => { const t = getTxt(); if (t) { t.bold = !t.bold; renderCard(); } };
-    document.getElementById('btnTxtItalic').onclick = () => { const t = getTxt(); if (t) { t.italic = !t.italic; renderCard(); } };
-    document.getElementById('btnAlignL').onclick = () => { const t = getTxt(); if (t) { t.align = 'left'; renderCard(); } };
-    document.getElementById('btnAlignC').onclick = () => { const t = getTxt(); if (t) { t.align = 'center'; renderCard(); } };
-    document.getElementById('btnAlignR').onclick = () => { const t = getTxt(); if (t) { t.align = 'right'; renderCard(); } };
+    document.getElementById('txtStrokeWidth').oninput = e => { const t = getTxt(); if (t) { t.strokeWidth = parseInt(e.target.value, 10); syncTextFormatBar(t); renderCard(); } };
+    document.getElementById('txtGoldGrad').onchange = e => { const t = getTxt(); if (t) { t.goldGrad = e.target.checked; syncTextFormatBar(t); renderCard(); } };
+    document.getElementById('btnTxtBold').onclick = () => { const t = getTxt(); if (t) { t.bold = !t.bold; syncTextFormatBar(t); renderCard(); } };
+    document.getElementById('btnTxtItalic').onclick = () => { const t = getTxt(); if (t) { t.italic = !t.italic; syncTextFormatBar(t); renderCard(); } };
+    document.getElementById('btnAlignL').onclick = () => { const t = getTxt(); if (t) { t.align = 'left'; syncTextFormatBar(t); renderCard(); } };
+    document.getElementById('btnAlignC').onclick = () => { const t = getTxt(); if (t) { t.align = 'center'; syncTextFormatBar(t); renderCard(); } };
+    document.getElementById('btnAlignR').onclick = () => { const t = getTxt(); if (t) { t.align = 'right'; syncTextFormatBar(t); renderCard(); } };
     document.getElementById('btnAddText').onclick = () => {
         const id = `text-${Date.now()}`;
         const num = state.texts.length + 1;
         state.texts.push({ id, label: `टेक्स्ट ${num}`, labelEn: `Text ${num}`, text: state.lang === 'en' ? 'New Message' : 'नया संदेश', x: Math.round(state.width / 2), y: Math.round(state.height / 2), size: 42, font: 'Noto Sans Devanagari', color: '#ffffff', goldGrad: false, strokeColor: '#000000', strokeWidth: 0, shadow: 10, bold: true, italic: false, align: 'center' });
-        state.activeTextId = id; state.selectedId = id; renderTextLayerPills(); syncTextEditorUI(); saveHistory(); renderCard(); updateSelectedUI();
+        state.activeTextId = id; state.selectedId = id; renderTextLayerPills(); syncTextEditorUI(); showTextFormatBar(true); saveHistory(); renderCard(); updateSelectedUI();
+    };
+
+    // Text Formatting Pill Bar Bindings
+    document.getElementById('fmtAddText').onclick = () => document.getElementById('btnAddText').click();
+    document.getElementById('fmtColorInput').oninput = e => {
+        const t = getTxt();
+        if (t) { t.color = e.target.value; t.goldGrad = false; syncTextEditorUI(); renderCard(); }
+    };
+    document.getElementById('fmtFontSelect').onchange = e => {
+        const t = getTxt();
+        if (t) { t.font = e.target.value; syncTextEditorUI(); saveHistory(); renderCard(); renderMobileTabStrip(); }
+    };
+    document.getElementById('fmtSizeMinus').onclick = () => {
+        const t = getTxt();
+        if (t) { t.size = Math.max(18, t.size - 4); syncTextEditorUI(); saveHistory(); renderCard(); }
+    };
+    document.getElementById('fmtSizePlus').onclick = () => {
+        const t = getTxt();
+        if (t) { t.size = Math.min(185, t.size + 4); syncTextEditorUI(); saveHistory(); renderCard(); }
+    };
+    document.getElementById('fmtBold').onclick = () => { const t = getTxt(); if (t) { t.bold = !t.bold; syncTextEditorUI(); saveHistory(); renderCard(); renderMobileTabStrip(); } };
+    document.getElementById('fmtItalic').onclick = () => { const t = getTxt(); if (t) { t.italic = !t.italic; syncTextEditorUI(); saveHistory(); renderCard(); renderMobileTabStrip(); } };
+    document.getElementById('fmtUnderline').onclick = () => { const t = getTxt(); if (t) { t.underline = !t.underline; syncTextEditorUI(); saveHistory(); renderCard(); } };
+    document.getElementById('fmtStrike').onclick = () => { const t = getTxt(); if (t) { t.strike = !t.strike; syncTextEditorUI(); saveHistory(); renderCard(); } };
+    document.getElementById('fmtCase').onclick = () => {
+        const t = getTxt();
+        if (!t) return;
+        const order = ['none', 'upper', 'lower', 'title'];
+        t.textCase = order[(order.indexOf(t.textCase || 'none') + 1) % order.length];
+        syncTextEditorUI(); saveHistory(); renderCard();
+    };
+    document.getElementById('fmtAlign').onclick = () => {
+        const t = getTxt();
+        if (!t) return;
+        const order = ['left', 'center', 'right'];
+        t.align = order[(order.indexOf(t.align || 'center') + 1) % order.length];
+        syncTextEditorUI(); saveHistory(); renderCard(); renderMobileTabStrip();
+    };
+    document.getElementById('fmtBullets').onclick = () => {
+        const t = getTxt();
+        if (!t) return;
+        const lines = t.text.split('\n');
+        const allBulleted = lines.every(l => !l.trim() || l.trim().startsWith('• '));
+        t.text = lines.map(l => {
+            if (!l.trim()) return l;
+            return allBulleted ? l.replace(/^\s*•\s*/, '') : `• ${l.trim()}`;
+        }).join('\n');
+        syncTextEditorUI(); saveHistory(); renderCard();
+    };
+    document.getElementById('fmtStyle').onclick = () => {
+        const t = getTxt();
+        if (!t) return;
+        if (!t.goldGrad && t.strokeWidth === 0) {
+            t.goldGrad = true; t.strokeColor = '#7c2d12'; t.strokeWidth = 3; t.shadow = 18;
+        } else if (t.goldGrad) {
+            t.goldGrad = false; t.color = '#ffffff'; t.strokeColor = '#000000'; t.strokeWidth = 3; t.shadow = 16;
+        } else {
+            t.goldGrad = false; t.strokeWidth = 0; t.shadow = 10;
+        }
+        syncTextEditorUI(); saveHistory(); renderCard(); renderMobileTabStrip();
+    };
+    document.getElementById('fmtSpacing').onclick = () => {
+        const t = getTxt();
+        if (!t) return;
+        const steps = [0, 3, 7, 12];
+        t.letterSpacing = steps[(steps.indexOf(t.letterSpacing || 0) + 1) % steps.length];
+        syncTextEditorUI(); saveHistory(); renderCard();
+    };
+    document.getElementById('fmtDone').onclick = () => {
+        showTextFormatBar(false);
+        saveHistory();
+        renderCard();
     };
 
     // Camera & BG Studio bindings

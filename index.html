@@ -97,8 +97,37 @@
                     </div>
                 </div>
 
-                <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[16px] sm:text-[11px] text-slate-400 px-1">
-                    <span data-i18n="canvasHint">💡 Click any text, center art, photo or logo to Drag, and pull the yellow corner dot to Resize.</span>
+                <div class="mt-2 min-h-[48px] flex items-center">
+                    <div id="canvasHintRow" class="w-full flex flex-wrap items-center justify-between gap-2 text-[16px] sm:text-[11px] text-slate-400 px-1">
+                        <span data-i18n="canvasHint">💡 Click any text, center art, photo or logo to Drag, and pull the yellow corner dot to Resize.</span>
+                    </div>
+                    <div id="textFormatBar" class="hidden w-full bg-white text-slate-900 rounded-full shadow-xl border border-slate-200 px-2 py-1 flex items-center gap-1">
+                        <div id="textFormatScroll" class="flex-1 flex flex-nowrap items-center gap-1 overflow-x-auto touch-pan-x no-scrollbar">
+                            <button id="fmtAddText" type="button" title="Add Text" class="shrink-0 px-2.5 py-1.5 rounded-full hover:bg-slate-100 text-[17px] sm:text-sm font-bold text-slate-800 flex items-center gap-0.5 cursor-pointer">💬<span class="text-xs font-black">+</span></button>
+                            <span class="shrink-0 w-px h-5 bg-slate-300 mx-0.5"></span>
+                            <label title="Text Color" class="shrink-0 px-2 py-1 rounded-full hover:bg-slate-100 cursor-pointer flex flex-col items-center justify-center">
+                                <span class="text-[18px] sm:text-sm font-extrabold leading-none text-slate-900">A</span>
+                                <span id="fmtColorBar" class="w-5 h-1 rounded-full mt-0.5 border border-slate-300" style="background:#ffffff;"></span>
+                                <input id="fmtColorInput" type="color" value="#ffffff" class="sr-only" />
+                            </label>
+                            <select id="fmtFontSelect" title="Font" class="shrink-0 bg-transparent hover:bg-slate-100 rounded-full px-2 py-1 text-[16px] sm:text-xs font-bold text-slate-800 focus:outline-none cursor-pointer max-w-[130px]"></select>
+                            <div class="shrink-0 flex items-center bg-slate-100 rounded-full px-1 py-0.5 gap-0.5">
+                                <button id="fmtSizeMinus" type="button" class="w-6 h-6 rounded-full hover:bg-slate-200 text-sm font-bold text-slate-700 cursor-pointer">−</button>
+                                <span id="fmtSizeVal" class="px-1 text-[15px] sm:text-xs font-bold text-slate-800 whitespace-nowrap">44 pt</span>
+                                <button id="fmtSizePlus" type="button" class="w-6 h-6 rounded-full hover:bg-slate-200 text-sm font-bold text-slate-700 cursor-pointer">+</button>
+                            </div>
+                            <button id="fmtBold" type="button" title="Bold" class="shrink-0 w-8 h-8 rounded-full hover:bg-slate-100 text-[17px] sm:text-sm font-black text-slate-900 cursor-pointer">B</button>
+                            <button id="fmtItalic" type="button" title="Italic" class="shrink-0 w-8 h-8 rounded-full hover:bg-slate-100 text-[17px] sm:text-sm italic font-serif font-bold text-slate-900 cursor-pointer">I</button>
+                            <button id="fmtUnderline" type="button" title="Underline" class="shrink-0 w-8 h-8 rounded-full hover:bg-slate-100 text-[17px] sm:text-sm underline font-bold text-slate-900 cursor-pointer">U</button>
+                            <button id="fmtStrike" type="button" title="Strikethrough" class="shrink-0 w-8 h-8 rounded-full hover:bg-slate-100 text-[17px] sm:text-sm line-through font-bold text-slate-900 cursor-pointer">S</button>
+                            <button id="fmtCase" type="button" title="Text Case" class="shrink-0 px-2.5 h-8 rounded-full hover:bg-slate-100 text-[16px] sm:text-xs font-bold text-slate-800 cursor-pointer">aA</button>
+                            <button id="fmtAlign" type="button" title="Alignment" class="shrink-0 px-2.5 h-8 rounded-full hover:bg-slate-100 text-[16px] sm:text-xs font-bold text-slate-800 cursor-pointer">≡</button>
+                            <button id="fmtBullets" type="button" title="Bullets" class="shrink-0 px-2.5 h-8 rounded-full hover:bg-slate-100 text-[16px] sm:text-xs font-bold text-slate-800 cursor-pointer">•≡</button>
+                            <button id="fmtStyle" type="button" title="Text Styles" class="shrink-0 whitespace-nowrap px-2.5 h-8 rounded-full hover:bg-slate-100 text-[16px] sm:text-xs font-bold text-slate-800 cursor-pointer">Text styles</button>
+                            <button id="fmtSpacing" type="button" title="Letter Spacing" class="shrink-0 px-2.5 h-8 rounded-full hover:bg-slate-100 text-[16px] sm:text-xs font-bold text-slate-800 cursor-pointer">T↔</button>
+                        </div>
+                        <button id="fmtDone" type="button" title="Done" class="shrink-0 w-9 h-9 rounded-full bg-slate-100 hover:bg-emerald-100 text-slate-900 font-black text-lg flex items-center justify-center shadow-sm border border-slate-200 cursor-pointer">✓</button>
+                    </div>
                 </div>
             </div>
         </section>
